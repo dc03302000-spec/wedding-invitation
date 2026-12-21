@@ -638,7 +638,7 @@
   </div>
 
   <div class="form-card reveal">
-    <form id="rsvp-form" method="POST" target="hidden_iframe" novalidate
+    <form id="rsvp-form" method="POST" novalidate
           action="https://docs.google.com/forms/d/e/1FAIpQLSfkMnlEf90s2vQzQaSSed29je0NKIjvnWCQnP8BdItoN5sDHA/formResponse">
 
       <div class="form-error" id="form-error" role="alert"></div>
@@ -760,8 +760,6 @@
   <p class="f-slogan"><span class="slogan-en">Home in your arms.</span><span class="slogan-sep" aria-hidden="true">｜</span>手裡是花束，懷裡是歸宿</p>
   <p class="f-date">2027 . 04 . 24</p>
 </footer>
-
-<iframe name="hidden_iframe" id="hidden_iframe" title="表單提交" style="display:none"></iframe>
 
 <script>
 (function(){
@@ -908,8 +906,7 @@
   var errorBox = document.getElementById("form-error");
   var submitBtn = document.getElementById("submit-btn");
   var successPanel = document.getElementById("success-panel");
-  var iframe = document.getElementById("hidden_iframe");
-  var submitted = false;
+  var submitBtnLabel = submitBtn.innerHTML;
   var dietHintDefault = "素食人數請包含大人與小孩；若超過 2 人請選「其他」，並於下方備註寫明實際人數。";
 
   function num(v){ var n = parseInt(v, 10); return isNaN(n) ? 0 : n; }
@@ -955,6 +952,7 @@
   }
 
   form.addEventListener("submit", function(ev){
+    if (submitBtn.disabled) { ev.preventDefault(); return; }
     var name = document.getElementById("f-name").value.trim();
     var relation = document.getElementById("f-relation").value;
 
@@ -991,12 +989,36 @@
       chair.value = "";
     }
 
+    /* Send with fetch instead of a hidden-iframe form post: some
+       browsers silently drop cross-origin iframe submissions, so the
+       guest saw the thank-you screen while nothing was recorded.
+       no-cors makes the response opaque (Google Forms sends no CORS
+       headers), but the request itself is delivered and recorded;
+       keepalive lets it finish even if the guest closes the tab. */
+    ev.preventDefault();
     errorBox.classList.remove("show");
-    submitted = true;
     submitBtn.disabled = true;
     submitBtn.innerHTML = "送出中…";
-    /* fallback: if the iframe load event is missed, still confirm */
-    setTimeout(function(){ if (submitted) showSuccess(); }, 6000);
+
+    var body = new URLSearchParams();
+    new FormData(form).forEach(function(value, key){
+      /* unanswered optional questions are omitted, as Google's own
+         form does, rather than sent as empty strings */
+      if (value !== "") body.append(key, value);
+    });
+
+    fetch(form.action, {
+      method: "POST",
+      mode: "no-cors",
+      keepalive: true,
+      body: body
+    }).then(function(){
+      showSuccess();
+    }).catch(function(){
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = submitBtnLabel;
+      showError("送出失敗，請檢查網路連線後再試一次。");
+    });
   });
 
   var successShown = false;
@@ -1007,9 +1029,6 @@
     successPanel.classList.add("show");
     successPanel.scrollIntoView({ behavior: "smooth", block: "center" });
   }
-  iframe.addEventListener("load", function(){
-    if (submitted) showSuccess();
-  });
 
 })();
 </script>
