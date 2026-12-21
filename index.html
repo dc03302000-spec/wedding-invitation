@@ -286,10 +286,20 @@
   .vrow .vsub{color:var(--ink-soft);margin:3px 0 0;font-size:.97rem}
   .vrow .vtime{font-family:var(--serif-en);font-size:1.5rem;font-weight:600;color:var(--tan-deep);letter-spacing:.04em}
   @media (max-width:560px){
-    .vcard{padding:8px 20px}
-    .vrow{gap:16px;padding:20px 0}
-    .vrow .vlabel{flex-basis:70px}
+    .vcard{padding:8px 16px}
+    .vrow{gap:12px;padding:20px 0}
+    .vrow .vlabel{flex-basis:60px}
     .vrow .vlabel .zh{letter-spacing:.2em;font-size:.95rem}
+    .vrow .vlabel .en{font-size:.62rem;letter-spacing:.1em}
+    .vrow .vmain{font-size:clamp(.8rem,4.2vw,1.14rem);letter-spacing:.02em;white-space:nowrap}
+    .vrow .vsub{font-size:clamp(.72rem,3.6vw,.97rem)}
+    .vrow .vtime{font-size:1.34rem}
+  }
+  @media (max-width:380px){
+    .vcard{padding:8px 14px}
+    .vrow{gap:10px}
+    .vrow .vlabel{flex-basis:50px}
+    .vrow .vlabel .en{font-size:.55rem;letter-spacing:.06em}
   }
 
   /* dress code */
@@ -584,7 +594,7 @@
     <div class="vrow">
       <div class="vlabel"><span class="zh">日期</span><span class="en">Date</span></div>
       <div class="vbody">
-        <p class="vmain"><span class="nowrap">2027 年 4 月 24 日</span>（星期六）</p>
+        <p class="vmain"><span class="nowrap">2027 年 4 月 24 日（星期六）</span></p>
         <p class="vsub">農曆三月十八</p>
       </div>
     </div>
