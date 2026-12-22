@@ -197,6 +197,12 @@
 
   /* about */
   .about-text{text-align:center;font-size:1.06rem;color:var(--ink-soft);max-width:620px;margin:0 auto}
+  .about-text p{margin:0}
+  .about-text .about-lead{font-size:1.18rem;color:var(--ink);letter-spacing:.04em;margin-bottom:32px}
+  .about-text .about-poem{font-size:clamp(.94rem,4.6vw,1.08rem);line-height:2.15;letter-spacing:.06em}
+  .about-text .pline{display:block;white-space:nowrap;text-indent:.06em}
+  .about-text .pline.stanza{margin-top:1em}
+  .about-text .about-invite{margin-top:38px;line-height:1.9;letter-spacing:.05em}
   .about-text strong{color:var(--ink);font-weight:600}
   .couple{display:flex;align-items:stretch;justify-content:center;gap:0;margin:48px auto 6px;max-width:640px}
   .person{flex:1;text-align:center;padding:6px 10px}
@@ -557,12 +563,29 @@
     <div class="sec-rule" aria-hidden="true"></div>
   </div>
   <div class="reveal">
-    <p class="about-text">
-      Simply Us.｜剛剛好，是我們<br />
-      在彼此的陪伴裡，我們決定攜手走向人生的下一個篇章。<br />
-      誠摯邀請您，與我們一同見證這份幸福，<br />
-      共享 <strong>2027 年 4 月 24 日</strong> 的美好時光。
-    </p>
+    <div class="about-text">
+      <p class="about-lead">Simply Us.｜剛剛好，是我們</p>
+      <p class="about-poem">
+        <span class="pline">如果九年的時光</span>
+        <span class="pline">可以剪輯成一部電影</span>
+        <span class="pline stanza">前半段</span>
+        <span class="pline">是臺北初見的微光</span>
+        <span class="pline">與各自在城市裡忙碌的背影</span>
+        <span class="pline stanza">後半段</span>
+        <span class="pline">是無數個週末的公路往返</span>
+        <span class="pline">與數著里程的夜色</span>
+        <span class="pline stanza">直到某一天我們發現</span>
+        <span class="pline">最遠的路已經走完了</span>
+        <span class="pline stanza">接下來</span>
+        <span class="pline">我們只想把鏡頭</span>
+        <span class="pline">停在同一個屋簷下</span>
+      </p>
+      <p class="about-invite">
+        <span class="pline"><strong>2027 年 4 月 24 日</strong></span>
+        <span class="pline">歡迎你來</span>
+        <span class="pline">看我們開始新的章節</span>
+      </p>
+    </div>
     <div class="couple">
       <div class="person">
         <p class="role">Groom</p>
@@ -826,6 +849,16 @@
         </div>
       </div>
 
+      <!-- e-invitation needs a recipient email: shown and required
+           only when 「電子喜帖即可」 is chosen, and sent to its own
+           Google Form question (entry.512729804) -->
+      <div class="conditional" id="email-conditional" aria-hidden="true">
+        <div class="field">
+          <label for="f-email">收件信箱<span class="en">Email</span><span class="req" id="email-req" hidden>*</span></label>
+          <input id="f-email" name="entry.512729804" type="email" inputmode="email" autocomplete="email" placeholder="例：yourname@example.com" disabled />
+        </div>
+      </div>
+
       <!-- mailing note + address/phone follow the invitation/cake
            choices: shown and required only when something is mailed -->
       <p class="mailing-note" id="mailing-note" aria-live="polite">如需郵寄喜帖／喜餅，選擇郵寄後會出現收件地址與電話欄位；親領、親友代領或電子喜帖則免填。</p>
@@ -1027,6 +1060,7 @@
   var cake = document.getElementById("f-cake");
   var address = document.getElementById("f-address");
   var phone = document.getElementById("f-phone");
+  var emailField = document.getElementById("f-email");
   var msg = document.getElementById("f-msg");
   var conditional = document.getElementById("conditional");
   var dietHint = document.getElementById("diet-hint");
@@ -1108,7 +1142,27 @@
     rebuildOptions(invitation, invitationOptions[state]);
     rebuildOptions(cake, cakeOptions[state]);
     updateProxyHint();
+    updateEmailField();
     updateMailingFields();
+  }
+  /* recipient email is needed only for the e-invitation: shown and
+     required when 「電子喜帖即可」 is chosen, hidden (and disabled, so a
+     previously typed address is neither submitted nor lost if the
+     guest switches back) for every other invitation choice. The same
+     needsEmail() drives the submit validation. */
+  var emailConditional = document.getElementById("email-conditional");
+  var emailReq = document.getElementById("email-req");
+  function needsEmail(){
+    return invitation.value === "電子喜帖即可";
+  }
+  function updateEmailField(){
+    var show = needsEmail();
+    emailConditional.classList.toggle("show", show);
+    emailConditional.setAttribute("aria-hidden", show ? "false" : "true");
+    emailField.disabled = !show;
+    emailField.required = show;
+    emailField.setAttribute("aria-required", show ? "true" : "false");
+    emailReq.hidden = !show;
   }
   /* address + phone are needed only when something is mailed:
      郵寄紙本喜帖, or cake by 郵寄至通訊地址 / 無法出席想收到喜餅分享喜悅.
@@ -1173,7 +1227,10 @@
     updateProxyHint();
     updateMailingFields();
   });
-  invitation.addEventListener("change", updateMailingFields);
+  invitation.addEventListener("change", function(){
+    updateEmailField();
+    updateMailingFields();
+  });
   attend.addEventListener("change", function(){
     if (attend.value === "不克出席") {
       guests.value = "";
@@ -1226,6 +1283,17 @@
          cake.value === "郵寄至通訊地址")) {
       ev.preventDefault(); showError("您選擇了不克出席，喜帖／喜餅方式請重新選擇。"); return;
     }
+    /* e-invitation needs a valid recipient email — same needsEmail()
+       that shows/hides the field above. The form is novalidate, so the
+       format is checked here (a dot in the domain is required, which
+       type=email alone would not enforce) */
+    var emailValue = needsEmail() ? emailField.value.trim() : "";
+    if (needsEmail() && !emailValue) {
+      ev.preventDefault(); showError("請填寫收件信箱，方便我們寄送電子喜帖。"); return;
+    }
+    if (needsEmail() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)) {
+      ev.preventDefault(); showError("收件信箱格式似乎不正確，請再確認一次（例：yourname@example.com）。"); return;
+    }
     /* mailing needs address + phone; proxy pickup (請親友代領) does not —
        same needsMailing() that shows/hides the fields above */
     var mail = needsMailing();
@@ -1255,7 +1323,8 @@
     submitBtn.innerHTML = "送出中…";
 
     /* Every field maps one-to-one onto the Google Form question of
-       the same name, so send each actual value as-is; unanswered
+       the same name (the e-invitation recipient email included, as
+       entry.512729804), so send each actual value as-is; unanswered
        optional questions are omitted, as Google's own form does,
        rather than sent as empty strings. */
     var body = new URLSearchParams();
