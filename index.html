@@ -284,7 +284,30 @@
   .vrow .vbody{flex:1;min-width:0}
   .vrow .vmain{font-size:1.14rem;font-weight:600;letter-spacing:.06em;margin:0}
   .vrow .vsub{color:var(--ink-soft);margin:3px 0 0;font-size:.97rem}
-  .vrow .vtime{font-family:var(--serif-en);font-size:1.5rem;font-weight:600;color:var(--tan-deep);letter-spacing:.04em}
+  /* fixed-width time column: 10:30 / 11:30 / 12:00 have different natural
+     widths (the "1" is narrower), so without this the titles after them
+     start at different x positions. The width also supplies the gap
+     before the title, and .vmain/.vsub share the .vbody left edge, so
+     every row's first and second lines align on one vertical line. */
+  .vrow .vtime{
+    display:inline-block;width:2.95em;
+    font-family:var(--serif-en);font-size:1.5rem;font-weight:600;color:var(--tan-deep);
+    letter-spacing:.04em;font-variant-numeric:tabular-nums;
+  }
+  .maps-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    min-height:50px;margin-top:14px;padding:0 24px;max-width:100%;
+    border-radius:999px;text-decoration:none;white-space:nowrap;
+    background:linear-gradient(135deg,var(--tan),var(--tan-deep));color:#fff;
+    font-size:.98rem;font-weight:700;letter-spacing:.14em;text-indent:.14em;
+    box-shadow:0 12px 26px rgba(185,131,79,.34);
+    transition:transform .2s,box-shadow .2s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .maps-btn svg{width:19px;height:19px;flex:none}
+  .maps-btn:hover{transform:translateY(-1px);box-shadow:0 16px 32px rgba(185,131,79,.42)}
+  .maps-btn:active{transform:scale(.98)}
+  .maps-btn:focus-visible{outline:2px solid var(--tan-deep);outline-offset:3px}
   @media (max-width:560px){
     .vcard{padding:8px 16px}
     .vrow{gap:12px;padding:20px 0}
@@ -309,9 +332,9 @@
     box-shadow:var(--card-shadow);text-align:center;padding:30px 12px 24px;
   }
   .swatch{width:72px;height:72px;border-radius:50%;margin:0 auto 16px;box-shadow:inset 0 0 0 1px rgba(65,59,50,.08),0 8px 20px rgba(65,59,50,.16)}
-  .swatch.navy{background:#2C3E50}
   .swatch.oatmeal{background:#DCCDB8}
-  .swatch.terracotta{background:#9A4E43}
+  .swatch.taupe{background:#A98A6D}
+  .swatch.espresso{background:#4A3428}
   .dress-card .zh{font-size:1.05rem;letter-spacing:.3em;text-indent:.3em;font-weight:600;margin:0}
   .dress-card .en{font-family:var(--serif-en);font-style:italic;color:var(--ink-soft);margin:3px 0 0;font-size:.98rem}
   .dress-note{text-align:center;color:var(--ink-soft);letter-spacing:.14em;margin:26px 0 0;font-size:.98rem}
@@ -385,6 +408,14 @@
     padding:22px 20px 2px;margin-bottom:24px;background:rgba(212,163,115,.06);
   }
   .diet-hint{font-size:.88rem;color:var(--ink-soft);letter-spacing:.06em;margin:-8px 0 20px}
+  .mailing-note{
+    font-size:.92rem;color:var(--ink);letter-spacing:.06em;line-height:1.65;
+    background:rgba(212,163,115,.08);border-radius:12px;
+    padding:11px 16px;margin:-6px 0 20px;
+  }
+  .field label .req[hidden]{display:none}
+  .field-hint{display:none;font-size:.88rem;color:var(--tan-deep);letter-spacing:.06em;margin:8px 0 0}
+  .field-hint.show{display:block}
   .form-error{
     display:none;background:rgba(168,87,81,.12);border:1px solid rgba(168,87,81,.45);
     color:var(--brick);border-radius:14px;padding:13px 18px;margin-bottom:22px;font-size:.96rem;letter-spacing:.05em;
@@ -601,21 +632,21 @@
     <div class="vrow">
       <div class="vlabel"><span class="zh">文定</span><span class="en">Ceremony</span></div>
       <div class="vbody">
-        <p class="vmain"><span class="vtime">10:30</span>　文定儀式</p>
+        <p class="vmain"><span class="vtime">10:30</span> 文定儀式</p>
         <p class="vsub"><span class="nowrap">台北士林萬麗酒店</span> <span class="nowrap">2F 金萱廳</span></p>
       </div>
     </div>
     <div class="vrow">
       <div class="vlabel"><span class="zh">迎賓</span><span class="en">Welcome</span></div>
       <div class="vbody">
-        <p class="vmain"><span class="vtime">11:30</span>　迎賓入席</p>
+        <p class="vmain"><span class="vtime">11:30</span> 迎賓入席</p>
         <p class="vsub">歡迎提前抵達，與我們合影留念</p>
       </div>
     </div>
     <div class="vrow">
       <div class="vlabel"><span class="zh">開席</span><span class="en">Banquet</span></div>
       <div class="vbody">
-        <p class="vmain"><span class="vtime">12:00</span>　準時開席</p>
+        <p class="vmain"><span class="vtime">12:00</span> 準時開席</p>
         <p class="vsub">婚宴午宴，敬請準時入座</p>
       </div>
     </div>
@@ -624,6 +655,10 @@
       <div class="vbody">
         <p class="vmain"><span class="nowrap">台北士林萬麗酒店</span> <span class="nowrap">2F 金萱廳</span></p>
         <p class="vsub"><span class="nowrap">台北市士林區中山北路五段470巷8號</span></p>
+        <a class="maps-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=台北士林萬麗酒店" target="_blank" rel="noopener" aria-label="開啟 Google 地圖導航至台北士林萬麗酒店（新分頁）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.3-7-11a7 7 0 0 1 14 0c0 5.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/></svg>
+          Google 地圖導航
+        </a>
       </div>
     </div>
   </div>
@@ -636,22 +671,22 @@
     </div>
     <div class="dress-grid">
       <div class="dress-card">
-        <div class="swatch navy" aria-hidden="true"></div>
-        <p class="zh">藏青藍</p>
-        <p class="en">Navy Blue</p>
-      </div>
-      <div class="dress-card">
         <div class="swatch oatmeal" aria-hidden="true"></div>
-        <p class="zh">燕麥奶茶</p>
+        <p class="zh">燕麥米杏</p>
         <p class="en">Oatmeal</p>
       </div>
       <div class="dress-card">
-        <div class="swatch terracotta" aria-hidden="true"></div>
-        <p class="zh">焦糖磚紅</p>
-        <p class="en">Terracotta</p>
+        <div class="swatch taupe" aria-hidden="true"></div>
+        <p class="zh">可可奶茶</p>
+        <p class="en">Warm Taupe</p>
+      </div>
+      <div class="dress-card">
+        <div class="swatch espresso" aria-hidden="true"></div>
+        <p class="zh">深焙摩卡</p>
+        <p class="en">Espresso</p>
       </div>
     </div>
-    <p class="dress-note">邀請您穿著以上色系，與我們共襄盛舉</p>
+    <p class="dress-note">歡迎穿著米白、杏色、卡其、奶茶、棕色等大地色系服裝，與我們共襄盛舉</p>
   </div>
 
   <!-- transport accordion -->
@@ -784,25 +819,33 @@
             <option value="" selected>請選擇</option>
             <option value="婚宴當天親領">婚宴當天親領</option>
             <option value="郵寄至通訊地址">郵寄至通訊地址</option>
-            <option value="無法出席，想收到喜餅分享喜悅">無法出席，想收到喜餅分享喜悅</option>
+            <option value="無法出席，想收到喜餅分享喜悅">無法出席，想收到喜餅分享喜悅（郵寄）</option>
+            <option value="無法出席，請親友代領">無法出席，請親友代領</option>
             <option value="不需要喜餅">不需要喜餅</option>
           </select>
         </div>
       </div>
 
-      <div class="field">
-        <label for="f-address">收件地址<span class="en">Address</span></label>
-        <input id="f-address" name="entry.1663196347" type="text" autocomplete="street-address" placeholder="例：台北市士林區中山北路五段470巷8號" />
-      </div>
+      <!-- mailing note + address/phone follow the invitation/cake
+           choices: shown and required only when something is mailed -->
+      <p class="mailing-note" id="mailing-note" aria-live="polite">如需郵寄喜帖／喜餅，選擇郵寄後會出現收件地址與電話欄位；親領、親友代領或電子喜帖則免填。</p>
 
-      <div class="field">
-        <label for="f-phone">聯絡電話<span class="en">Phone</span></label>
-        <input id="f-phone" name="entry.946958108" type="tel" inputmode="tel" autocomplete="tel" placeholder="例：0912-345-678" />
+      <div class="conditional" id="mailing-conditional" aria-hidden="true">
+        <div class="field">
+          <label for="f-address">收件地址<span class="en">Address</span><span class="req" id="address-req" hidden>*</span></label>
+          <input id="f-address" name="entry.1663196347" type="text" autocomplete="street-address" placeholder="例：台北市士林區中山北路五段470巷8號" disabled />
+        </div>
+
+        <div class="field">
+          <label for="f-phone">聯絡電話<span class="en">Phone</span><span class="req" id="phone-req" hidden>*</span></label>
+          <input id="f-phone" name="entry.946958108" type="tel" inputmode="tel" autocomplete="tel" placeholder="例：0912-345-678" disabled />
+        </div>
       </div>
 
       <div class="field">
         <label for="f-msg">飲食忌口、特殊需求或給新人的祝福<span class="en">Message</span></label>
         <textarea id="f-msg" name="entry.1706419983" placeholder="飲食忌口、特殊需求，或想對我們說的話，都歡迎寫在這裡"></textarea>
+        <p class="field-hint" id="proxy-hint">請註明代領親友姓名，方便我們當天交給他／她。</p>
       </div>
 
       <button class="submit-btn" id="submit-btn" type="submit">送出回函<span class="en">Submit</span></button>
@@ -1019,8 +1062,11 @@
   veg.addEventListener("change", updateDietHint);
 
   /* invitation / cake options follow attendance:
-     - attending: no 「無法出席，想收到喜餅分享喜悅」
-     - not attending: no 「婚宴當天親領」 for either field
+     - attending cake: 婚宴當天親領／郵寄至通訊地址／不需要喜餅
+     - not attending cake: 無法出席，想收到喜餅分享喜悅（郵寄）／
+       無法出席，請親友代領／不需要喜餅 — 「郵寄至通訊地址」 is
+       merged into 「想收到喜餅分享喜悅」, so it is not listed again
+     - not attending invitation: no 「婚宴當天親領」
      - not chosen yet: show every option
      A previously chosen option that no longer exists is cleared,
      so the guest must re-choose instead of sending a contradiction. */
@@ -1031,8 +1077,15 @@
   };
   var cakeOptions = {
     attending: ["婚宴當天親領", "郵寄至通訊地址", "不需要喜餅"],
-    absent: ["郵寄至通訊地址", "無法出席，想收到喜餅分享喜悅", "不需要喜餅"],
-    undecided: ["婚宴當天親領", "郵寄至通訊地址", "無法出席，想收到喜餅分享喜悅", "不需要喜餅"]
+    absent: ["無法出席，想收到喜餅分享喜悅", "無法出席，請親友代領", "不需要喜餅"],
+    undecided: ["婚宴當天親領", "郵寄至通訊地址", "無法出席，想收到喜餅分享喜悅", "無法出席，請親友代領", "不需要喜餅"]
+  };
+  /* Display labels may carry a clarifying note the submitted value
+     does not: the （郵寄） note tells guests the cake is mailed (so
+     address + phone are required below), while the value stays the
+     Google Form's existing option text, so responses keep recording. */
+  var optionLabels = {
+    "無法出席，想收到喜餅分享喜悅": "無法出席，想收到喜餅分享喜悅（郵寄）"
   };
   function rebuildOptions(select, values){
     var current = select.value;
@@ -1044,7 +1097,7 @@
     values.forEach(function(value){
       var option = document.createElement("option");
       option.value = value;
-      option.textContent = value;
+      option.textContent = optionLabels[value] || value;
       select.appendChild(option);
     });
     select.value = values.indexOf(current) !== -1 ? current : "";
@@ -1054,7 +1107,73 @@
       : attend.value === "不克出席" ? "absent" : "undecided";
     rebuildOptions(invitation, invitationOptions[state]);
     rebuildOptions(cake, cakeOptions[state]);
+    updateProxyHint();
+    updateMailingFields();
   }
+  /* address + phone are needed only when something is mailed:
+     郵寄紙本喜帖, or cake by 郵寄至通訊地址 / 無法出席想收到喜餅分享喜悅.
+     Proxy pickup, in-person pickup, e-invitation and 不需要 need no
+     address, so the fields stay hidden (and disabled, so a previously
+     typed address is neither submitted nor lost if the guest switches
+     back) and the note below the choices says so. The same
+     needsMailing() drives the submit validation. */
+  var mailingNote = document.getElementById("mailing-note");
+  var mailingConditional = document.getElementById("mailing-conditional");
+  var addressReq = document.getElementById("address-req");
+  var phoneReq = document.getElementById("phone-req");
+  function needsMailing(){
+    return {
+      invitation: invitation.value === "郵寄紙本喜帖",
+      cake: cake.value === "郵寄至通訊地址" ||
+            cake.value === "無法出席，想收到喜餅分享喜悅"
+    };
+  }
+  function updateMailingFields(){
+    var mail = needsMailing();
+    var show = mail.invitation || mail.cake;
+    var proxy = cake.value === "無法出席，請親友代領";
+    mailingConditional.classList.toggle("show", show);
+    mailingConditional.setAttribute("aria-hidden", show ? "false" : "true");
+    address.disabled = !show;
+    phone.disabled = !show;
+    address.required = show;
+    phone.required = show;
+    address.setAttribute("aria-required", show ? "true" : "false");
+    phone.setAttribute("aria-required", show ? "true" : "false");
+    addressReq.hidden = !show;
+    phoneReq.hidden = !show;
+    if (show) {
+      var items = [];
+      if (mail.invitation) items.push("喜帖");
+      if (mail.cake) items.push("喜餅");
+      mailingNote.textContent = "您選擇郵寄" + items.join("與") +
+        "，煩請填寫下方收件地址與聯絡電話。";
+    } else if (proxy && invitation.value) {
+      mailingNote.textContent = "親友代領不需要填寫地址與電話，請於下方備註註明代領親友姓名即可。";
+    } else if (proxy) {
+      mailingNote.textContent = "親友代領的喜餅不需要填寫地址；如喜帖需郵寄，選擇「郵寄紙本喜帖」後再填收件地址與電話即可。";
+    } else if (invitation.value && cake.value) {
+      mailingNote.textContent = "您選擇的方式不需要郵寄，免填收件地址與聯絡電話。";
+    } else {
+      mailingNote.textContent = "如需郵寄喜帖／喜餅，選擇郵寄後會出現收件地址與電話欄位；親領、親友代領或電子喜帖則免填。";
+    }
+  }
+  /* proxy pickup needs no mailing address, but we need to know who
+     is picking the cake up: prompt for that name in the message field */
+  var proxyHint = document.getElementById("proxy-hint");
+  var msgPlaceholderDefault = msg.getAttribute("placeholder");
+  function updateProxyHint(){
+    var proxy = cake.value === "無法出席，請親友代領";
+    if (proxyHint) proxyHint.classList.toggle("show", proxy);
+    msg.setAttribute("placeholder", proxy
+      ? "請註明代領親友姓名；飲食忌口、特殊需求或祝福也歡迎寫在這裡"
+      : msgPlaceholderDefault);
+  }
+  cake.addEventListener("change", function(){
+    updateProxyHint();
+    updateMailingFields();
+  });
+  invitation.addEventListener("change", updateMailingFields);
   attend.addEventListener("change", function(){
     if (attend.value === "不克出席") {
       guests.value = "";
@@ -1097,20 +1216,24 @@
         num(veg.value) > num(guests.value)) {
       ev.preventDefault(); showError("素食人數多於出席總人數，請再確認。"); return;
     }
-    if (attend.value === "出席" && cake.value === "無法出席，想收到喜餅分享喜悅") {
+    if (attend.value === "出席" &&
+        (cake.value === "無法出席，想收到喜餅分享喜悅" ||
+         cake.value === "無法出席，請親友代領")) {
       ev.preventDefault(); showError("您選擇了出席，喜餅方式請重新選擇。"); return;
     }
     if (attend.value === "不克出席" &&
-        (invitation.value === "婚宴當天親領" || cake.value === "婚宴當天親領")) {
+        (invitation.value === "婚宴當天親領" || cake.value === "婚宴當天親領" ||
+         cake.value === "郵寄至通訊地址")) {
       ev.preventDefault(); showError("您選擇了不克出席，喜帖／喜餅方式請重新選擇。"); return;
     }
-    var needsMailing = invitation.value === "郵寄紙本喜帖" ||
-      cake.value === "郵寄至通訊地址" ||
-      cake.value === "無法出席，想收到喜餅分享喜悅";
-    if (needsMailing && !address.value.trim()) {
+    /* mailing needs address + phone; proxy pickup (請親友代領) does not —
+       same needsMailing() that shows/hides the fields above */
+    var mail = needsMailing();
+    var mailingRequired = mail.invitation || mail.cake;
+    if (mailingRequired && !address.value.trim()) {
       ev.preventDefault(); showError("請填寫收件地址，方便我們寄送喜帖／喜餅。"); return;
     }
-    if (needsMailing && !phone.value.trim()) {
+    if (mailingRequired && !phone.value.trim()) {
       ev.preventDefault(); showError("請填寫聯絡電話，方便我們寄送喜帖／喜餅。"); return;
     }
 
