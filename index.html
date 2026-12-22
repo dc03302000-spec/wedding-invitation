@@ -379,7 +379,7 @@
     overflow:hidden;max-height:0;opacity:0;
     transition:max-height .5s ease,opacity .4s ease,margin .5s ease;
   }
-  .conditional.show{max-height:560px;opacity:1}
+  .conditional.show{max-height:680px;opacity:1}
   .cond-inner{
     border:1px dashed var(--field-line);border-radius:18px;
     padding:22px 20px 2px;margin-bottom:24px;background:rgba(212,163,115,.06);
@@ -691,19 +691,19 @@
 
   <div class="form-card reveal">
     <form id="rsvp-form" method="POST" novalidate
-          action="https://docs.google.com/forms/d/e/1FAIpQLSfkMnlEf90s2vQzQaSSed29je0NKIjvnWCQnP8BdItoN5sDHA/formResponse">
+          action="https://docs.google.com/forms/d/e/1FAIpQLSd_4avnlhhyF8dVYxgguvXjz9NVCFoZFpKXwcEVdPHPXvvuUg/formResponse">
 
       <div class="form-error" id="form-error" role="alert"></div>
 
       <div class="field">
         <label for="f-name">您的姓名（或家庭稱呼）<span class="en">Name</span><span class="req">*</span></label>
-        <input id="f-name" name="entry.1205586464" type="text" autocomplete="name" placeholder="請輸入您的姓名或家庭稱呼" />
+        <input id="f-name" name="entry.1059021402" type="text" autocomplete="name" placeholder="請輸入您的姓名或家庭稱呼" />
       </div>
 
       <div class="field-row">
         <div class="field">
           <label for="f-relation">您是哪一方的親友？<span class="en">Relationship</span><span class="req">*</span></label>
-          <select id="f-relation" name="entry.1005968293">
+          <select id="f-relation" name="entry.1219538249">
             <option value="" selected>請選擇</option>
             <option value="男方親友">男方親友</option>
             <option value="男方同事／朋友">男方同事／朋友</option>
@@ -713,85 +713,96 @@
         </div>
         <div class="field">
           <label for="f-attend">是否出席 2027/04/24 中午婚宴？<span class="en">Attendance</span><span class="req">*</span></label>
-          <select id="f-attend" name="entry.846042043">
+          <select id="f-attend" name="entry.712050305">
             <option value="" selected>請選擇</option>
             <option value="出席">出席</option>
             <option value="不克出席">不克出席</option>
-            <option value="目前尚不確定">目前尚不確定</option>
           </select>
+        </div>
+      </div>
+
+      <!-- shown only when attending: guest count, vegetarian, child seats -->
+      <div class="conditional" id="conditional" aria-hidden="true">
+        <div class="cond-inner">
+          <div class="field">
+            <label for="f-guests">出席人數（含小孩）<span class="en">Guests</span></label>
+            <select id="f-guests" name="entry.1526086715">
+              <option value="" selected>請選擇</option>
+              <option value="1 人">1 人</option>
+              <option value="2 人">2 人</option>
+              <option value="3 人">3 人</option>
+              <option value="4 人">4 人</option>
+              <option value="5 人">5 人</option>
+              <option value="6 人">6 人</option>
+              <option value="其他">其他</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-veg">需要素食的人數<span class="en">Vegetarian</span></label>
+              <select id="f-veg" name="entry.1375600064">
+                <option value="" selected>請選擇</option>
+                <option value="0 人">0 人</option>
+                <option value="1 人">1 人</option>
+                <option value="2 人">2 人</option>
+                <option value="3 人">3 人</option>
+                <option value="4 人">4 人</option>
+                <option value="5 人">5 人</option>
+                <option value="6 人">6 人</option>
+                <option value="其他">其他</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-chair">需要幾張兒童椅？<span class="en">Child Seats</span></label>
+              <select id="f-chair" name="entry.586911482">
+                <option value="" selected>請選擇</option>
+                <option value="不需要">不需要</option>
+                <option value="1 張">1 張</option>
+                <option value="2 張">2 張</option>
+                <option value="3 張以上">3 張以上</option>
+              </select>
+            </div>
+          </div>
+          <p class="diet-hint" id="diet-hint">出席與素食人數請包含大人與小孩；若超過 6 人請選「其他」，並於下方備註寫明實際人數。</p>
         </div>
       </div>
 
       <div class="field-row">
         <div class="field">
-          <label for="f-adults">出席大人人數<span class="en">Adults</span></label>
-          <select id="f-adults" name="entry.1484880763">
+          <label for="f-invitation">喜帖寄送或領取方式<span class="en">Invitation</span></label>
+          <select id="f-invitation" name="entry.2048940047">
             <option value="" selected>請選擇</option>
-            <option value="1 人">1 人</option>
-            <option value="2 人">2 人</option>
-            <option value="3 人">3 人</option>
-            <option value="4 人">4 人</option>
-            <option value="其他">其他</option>
+            <option value="電子喜帖即可">電子喜帖即可</option>
+            <option value="郵寄紙本喜帖">郵寄紙本喜帖</option>
+            <option value="婚宴當天親領">婚宴當天親領</option>
+            <option value="不需要喜帖">不需要喜帖</option>
           </select>
         </div>
         <div class="field">
-          <label for="f-kids">出席小孩人數<span class="en">Children</span></label>
-          <select id="f-kids" name="entry.844570643">
+          <label for="f-cake">喜餅寄送或領取方式<span class="en">Cake</span></label>
+          <select id="f-cake" name="entry.1003528535">
             <option value="" selected>請選擇</option>
-            <option value="0 人">0 人</option>
-            <option value="1 人">1 人</option>
-            <option value="2 人">2 人</option>
-            <option value="3 人以上">3 人以上</option>
+            <option value="婚宴當天親領">婚宴當天親領</option>
+            <option value="郵寄至通訊地址">郵寄至通訊地址</option>
+            <option value="無法出席，想收到喜餅分享喜悅">無法出席，想收到喜餅分享喜悅</option>
+            <option value="不需要喜餅">不需要喜餅</option>
           </select>
         </div>
       </div>
 
-      <!-- shown only when the number of adults is selected -->
-      <div class="conditional" id="conditional" aria-hidden="true">
-        <div class="cond-inner">
-          <div class="field-row">
-            <div class="field">
-              <label for="f-veg">需要素食的人數<span class="en">Vegetarian</span></label>
-              <select id="f-veg" name="entry.154228103">
-                <option value="" selected>請選擇</option>
-                <option value="0 人">0 人</option>
-                <option value="1 人">1 人</option>
-                <option value="2 人">2 人</option>
-                <option value="其他">其他</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="f-chair">是否需要兒童椅？<span class="en">Child Seat</span></label>
-              <select id="f-chair" name="entry.1758659393">
-                <option value="" selected>請選擇</option>
-                <option value="不需要">不需要</option>
-                <option value="需要兒童椅">需要兒童椅</option>
-              </select>
-            </div>
-          </div>
-          <p class="diet-hint" id="diet-hint">素食人數請包含大人與小孩；若超過 2 人請選「其他」，並於下方備註寫明實際人數。</p>
-        </div>
+      <div class="field">
+        <label for="f-address">收件地址<span class="en">Address</span></label>
+        <input id="f-address" name="entry.1663196347" type="text" autocomplete="street-address" placeholder="例：台北市士林區中山北路五段470巷8號" />
       </div>
 
       <div class="field">
-        <label for="f-cake">喜帖／喜餅寄送或領取方式<span class="en">Invitation &amp; Cake</span></label>
-        <select id="f-cake" name="entry.368630435">
-          <option value="" selected>請選擇</option>
-          <option value="婚宴當天親領">婚宴當天親領</option>
-          <option value="郵寄至通訊地址">郵寄至通訊地址</option>
-          <option value="電子喜帖即可">電子喜帖即可</option>
-          <option value="不克出席但想寄送祝福／喜餅">不克出席但想寄送祝福／喜餅</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="f-address">收件地址與聯絡電話<span class="en">Address &amp; Phone</span></label>
-        <input id="f-address" name="entry.1951190614" type="text" autocomplete="street-address" placeholder="例：台北市士林區中山北路五段…／0912-345-678" />
+        <label for="f-phone">聯絡電話<span class="en">Phone</span></label>
+        <input id="f-phone" name="entry.946958108" type="tel" inputmode="tel" autocomplete="tel" placeholder="例：0912-345-678" />
       </div>
 
       <div class="field">
         <label for="f-msg">飲食忌口、特殊需求或給新人的祝福<span class="en">Message</span></label>
-        <textarea id="f-msg" name="entry.541132981" placeholder="飲食忌口、特殊需求，或想對我們說的話，都歡迎寫在這裡"></textarea>
+        <textarea id="f-msg" name="entry.1706419983" placeholder="飲食忌口、特殊需求，或想對我們說的話，都歡迎寫在這裡"></textarea>
       </div>
 
       <button class="submit-btn" id="submit-btn" type="submit">送出回函<span class="en">Submit</span></button>
@@ -966,35 +977,37 @@
   /* ---------- RSVP smart form ---------- */
   var form = document.getElementById("rsvp-form");
   var attend = document.getElementById("f-attend");
-  var adults = document.getElementById("f-adults");
-  var kids = document.getElementById("f-kids");
+  var guests = document.getElementById("f-guests");
   var veg = document.getElementById("f-veg");
   var chair = document.getElementById("f-chair");
+  var invitation = document.getElementById("f-invitation");
   var cake = document.getElementById("f-cake");
   var address = document.getElementById("f-address");
+  var phone = document.getElementById("f-phone");
+  var msg = document.getElementById("f-msg");
   var conditional = document.getElementById("conditional");
   var dietHint = document.getElementById("diet-hint");
   var errorBox = document.getElementById("form-error");
   var submitBtn = document.getElementById("submit-btn");
   var successPanel = document.getElementById("success-panel");
   var submitBtnLabel = submitBtn.innerHTML;
-  var dietHintDefault = "素食人數請包含大人與小孩；若超過 2 人請選「其他」，並於下方備註寫明實際人數。";
+  var dietHintDefault = "出席與素食人數請包含大人與小孩；若超過 6 人請選「其他」，並於下方備註寫明實際人數。";
 
   function num(v){ var n = parseInt(v, 10); return isNaN(n) ? 0 : n; }
   function isNumeric(v){ return v !== "" && !isNaN(parseInt(v, 10)); }
 
-  /* vegetarian + child seat/meal appear only after adults are selected */
+  /* guest count + vegetarian + child seats appear only when attending */
   function updateConditional(){
-    var show = adults.value !== "";
+    var show = attend.value === "出席";
     conditional.classList.toggle("show", show);
     conditional.setAttribute("aria-hidden", show ? "false" : "true");
     updateDietHint();
   }
   function updateDietHint(){
-    if (veg.value === "其他") {
-      dietHint.textContent = "素食人數超過 2 人，煩請於下方備註寫明實際人數。";
-    } else if (isNumeric(veg.value) && isNumeric(adults.value)) {
-      var total = num(adults.value) + num(kids.value);
+    if (veg.value === "其他" || guests.value === "其他") {
+      dietHint.textContent = "人數超過 6 人，煩請於下方備註寫明實際人數。";
+    } else if (isNumeric(veg.value) && isNumeric(guests.value)) {
+      var total = num(guests.value);
       dietHint.textContent = num(veg.value) > total
         ? "提醒：素食人數多於出席總人數（" + total + " 人），請再確認。"
         : "飲食需求已確認：素食 " + num(veg.value) + " 人份。";
@@ -1002,18 +1015,56 @@
       dietHint.textContent = dietHintDefault;
     }
   }
-  adults.addEventListener("change", updateConditional);
-  kids.addEventListener("change", updateDietHint);
+  guests.addEventListener("change", updateDietHint);
   veg.addEventListener("change", updateDietHint);
+
+  /* invitation / cake options follow attendance:
+     - attending: no 「無法出席，想收到喜餅分享喜悅」
+     - not attending: no 「婚宴當天親領」 for either field
+     - not chosen yet: show every option
+     A previously chosen option that no longer exists is cleared,
+     so the guest must re-choose instead of sending a contradiction. */
+  var invitationOptions = {
+    attending: ["電子喜帖即可", "郵寄紙本喜帖", "婚宴當天親領", "不需要喜帖"],
+    absent: ["電子喜帖即可", "郵寄紙本喜帖", "不需要喜帖"],
+    undecided: ["電子喜帖即可", "郵寄紙本喜帖", "婚宴當天親領", "不需要喜帖"]
+  };
+  var cakeOptions = {
+    attending: ["婚宴當天親領", "郵寄至通訊地址", "不需要喜餅"],
+    absent: ["郵寄至通訊地址", "無法出席，想收到喜餅分享喜悅", "不需要喜餅"],
+    undecided: ["婚宴當天親領", "郵寄至通訊地址", "無法出席，想收到喜餅分享喜悅", "不需要喜餅"]
+  };
+  function rebuildOptions(select, values){
+    var current = select.value;
+    select.innerHTML = "";
+    var placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = "請選擇";
+    select.appendChild(placeholder);
+    values.forEach(function(value){
+      var option = document.createElement("option");
+      option.value = value;
+      option.textContent = value;
+      select.appendChild(option);
+    });
+    select.value = values.indexOf(current) !== -1 ? current : "";
+  }
+  function updateInvitationCakeOptions(){
+    var state = attend.value === "出席" ? "attending"
+      : attend.value === "不克出席" ? "absent" : "undecided";
+    rebuildOptions(invitation, invitationOptions[state]);
+    rebuildOptions(cake, cakeOptions[state]);
+  }
   attend.addEventListener("change", function(){
     if (attend.value === "不克出席") {
-      adults.value = "";
-      kids.value = "";
+      guests.value = "";
       veg.value = "";
       chair.value = "";
-      updateConditional();
     }
+    updateInvitationCakeOptions();
+    updateConditional();
   });
+  updateInvitationCakeOptions();
   updateConditional();
 
   function showError(msg){
@@ -1030,32 +1081,41 @@
     if (!name) { ev.preventDefault(); showError("請填寫您的姓名（或家庭稱呼），方便我們安排座位。"); return; }
     if (!relation) { ev.preventDefault(); showError("請選擇您是哪一方的親友。"); return; }
     if (!attend.value) { ev.preventDefault(); showError("請選擇是否出席 2027/04/24 中午婚宴。"); return; }
-    if (attend.value === "出席" && adults.value === "") {
-      ev.preventDefault(); showError("請選擇出席大人人數。"); return;
+    if (attend.value === "出席" && guests.value === "") {
+      ev.preventDefault(); showError("請選擇出席人數（含小孩）。"); return;
     }
-    if (attend.value === "出席" && kids.value === "") {
-      ev.preventDefault(); showError("請選擇出席小孩人數（沒有小孩請選 0 人）。"); return;
-    }
-    if (attend.value === "不克出席" && adults.value !== "") {
+    if (attend.value === "不克出席" && guests.value !== "") {
       ev.preventDefault(); showError("您選擇了不克出席，出席人數請留空。"); return;
     }
-    if (adults.value !== "" && veg.value === "") {
+    if (guests.value !== "" && veg.value === "") {
       ev.preventDefault(); showError("請選擇需要素食的人數（不需要請選 0 人）。"); return;
     }
-    if (adults.value !== "" && chair.value === "") {
-      ev.preventDefault(); showError("請選擇是否需要兒童椅。"); return;
+    if (guests.value !== "" && chair.value === "") {
+      ev.preventDefault(); showError("請選擇需要幾張兒童椅。"); return;
     }
-    if (isNumeric(veg.value) && isNumeric(adults.value) &&
-        num(veg.value) > num(adults.value) + num(kids.value)) {
+    if (isNumeric(veg.value) && isNumeric(guests.value) &&
+        num(veg.value) > num(guests.value)) {
       ev.preventDefault(); showError("素食人數多於出席總人數，請再確認。"); return;
     }
-    if ((cake.value === "郵寄至通訊地址" || cake.value === "不克出席但想寄送祝福／喜餅") &&
-        !address.value.trim()) {
-      ev.preventDefault(); showError("請填寫收件地址與聯絡電話，方便我們寄送喜帖／喜餅。"); return;
+    if (attend.value === "出席" && cake.value === "無法出席，想收到喜餅分享喜悅") {
+      ev.preventDefault(); showError("您選擇了出席，喜餅方式請重新選擇。"); return;
+    }
+    if (attend.value === "不克出席" &&
+        (invitation.value === "婚宴當天親領" || cake.value === "婚宴當天親領")) {
+      ev.preventDefault(); showError("您選擇了不克出席，喜帖／喜餅方式請重新選擇。"); return;
+    }
+    var needsMailing = invitation.value === "郵寄紙本喜帖" ||
+      cake.value === "郵寄至通訊地址" ||
+      cake.value === "無法出席，想收到喜餅分享喜悅";
+    if (needsMailing && !address.value.trim()) {
+      ev.preventDefault(); showError("請填寫收件地址，方便我們寄送喜帖／喜餅。"); return;
+    }
+    if (needsMailing && !phone.value.trim()) {
+      ev.preventDefault(); showError("請填寫聯絡電話，方便我們寄送喜帖／喜餅。"); return;
     }
 
-    /* no adults selected: keep the hidden dietary / child-seat answers empty */
-    if (adults.value === "") {
+    /* no guests selected: keep the hidden dietary / child-seat answers empty */
+    if (guests.value === "") {
       veg.value = "";
       chair.value = "";
     }
@@ -1071,11 +1131,14 @@
     submitBtn.disabled = true;
     submitBtn.innerHTML = "送出中…";
 
+    /* Every field maps one-to-one onto the Google Form question of
+       the same name, so send each actual value as-is; unanswered
+       optional questions are omitted, as Google's own form does,
+       rather than sent as empty strings. */
     var body = new URLSearchParams();
     new FormData(form).forEach(function(value, key){
-      /* unanswered optional questions are omitted, as Google's own
-         form does, rather than sent as empty strings */
-      if (value !== "") body.append(key, value);
+      var text = String(value).trim();
+      if (text !== "") body.append(key, text);
     });
 
     fetch(form.action, {
