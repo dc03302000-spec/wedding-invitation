@@ -303,6 +303,7 @@
   .maps-btn{
     display:inline-flex;align-items:center;justify-content:center;gap:9px;
     min-height:50px;margin-top:14px;padding:0 24px;max-width:100%;
+    border:0;cursor:pointer;font-family:inherit;
     border-radius:999px;text-decoration:none;white-space:nowrap;
     background:linear-gradient(135deg,var(--tan),var(--tan-deep));color:#fff;
     font-size:.98rem;font-weight:700;letter-spacing:.14em;text-indent:.14em;
@@ -314,6 +315,11 @@
   .maps-btn:hover{transform:translateY(-1px);box-shadow:0 16px 32px rgba(185,131,79,.42)}
   .maps-btn:active{transform:scale(.98)}
   .maps-btn:focus-visible{outline:2px solid var(--tan-deep);outline-offset:3px}
+  /* add-to-calendar actions below the footer share block (LINE share /
+     copy link / QR code): side by side, wrapping to full-width rows on
+     phones so each stays an easy tap target */
+  .calendar-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .calendar-actions .maps-btn{flex:1 1 190px;margin-top:0;padding:0 18px}
   @media (max-width:560px){
     .vcard{padding:8px 16px}
     .vrow{gap:12px;padding:20px 0}
@@ -924,6 +930,16 @@
       <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlAAAAJQAQMAAAB7LMgGAAAABlBMVEVBOzL////tDv+pAAACUElEQVR42u3du26DQBAFUJT//+ckhdHuPIhc4CHFQUpsg32KLa5mYIyP79u2A4VCoVAoFAr1oo6wvQ4c+/+8dZ/5Om7bUCgU6uiS50ylmFM5qeLx7jOWHYVCzeTVqpvW6/3ZSqZ45Hwur1Ao1DN5dZVJ8VFeoVCo/5BXe0+4OsSVTvIKhUI9lVe547vuB/fUcv4KhUJN51Xc895fViw7CoX6fF6VIYdQP60zVnv3VzfLjkKhZvrBrkM882k9djNZ8gqFQs3XV93cQj23vqfXXnFZdhQKNZFX+Tx6V2t1k1h7xll2FAo1VV91Z9PjpHvtGvdXlh2FQk3WV3tNVdMsT7jHRLPsKBTq83mVvzMYq61cWV11iZYdhUJN5FXcE+umON1eZxvOvZYdhUJN9IN1Zr1eN8z5ttdk8gqFQk3mVayY9tf1euH+DvMMKBRqsh+MiVTvKlM/Ff/LKxQKNZVXdVJ0T6rcEdbcklcoFGq6vurvcJWzqbteKK9QKNRUXvWzVTXH+vfIKxQKNVtfxauEfTVVf4lCXqFQqPn6Kl8H7Gqt7rs7+kEUCjVbX+Vf8br61nOczFoZZtlRKNRsXuXs6n5xoq/OLDsKhfp8XtV59viOOonV3VPGsqNQqIn6qtvTfXewnpnXD6JQqOl+sJ8XrUdrZ6i+QqFQs3mVe794ZfCdKVLLjkKhnsirqzuMxooqKpYdhUI9lVf5zu5XM+7uJ4NCoWbzqrvvcTfZ0N8RS16hUKipvIp78rXBv+ZIzV+hUKjJvLpnQ6FQKBQKhUL9bj9xSXWwaf4xXgAAAABJRU5ErkJggg==" alt="Martin &amp; Ruby 婚禮邀請函 QR Code" width="592" height="592" loading="lazy" />
       <figcaption>掃描開啟邀請函</figcaption>
     </figure>
+    <div class="calendar-actions">
+      <a class="maps-btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Martin%20%26%20Ruby%20%E5%A9%9A%E7%A6%AE&amp;dates=20270424T113000/20270424T150000&amp;ctz=Asia/Taipei&amp;details=%E6%96%87%E5%AE%9A%E5%84%80%E5%BC%8F%2010%3A30%0A%E8%BF%8E%E8%B3%93%E5%85%A5%E5%B8%AD%2011%3A30%0A%E6%BA%96%E6%99%82%E9%96%8B%E5%B8%AD%2012%3A00%0A%0A%E9%82%80%E8%AB%8B%E5%87%BD%EF%BC%9Ahttps%3A//dc03302000-spec.github.io/wedding-invitation/&amp;location=%E5%8F%B0%E5%8C%97%E5%A3%AB%E6%9E%97%E8%90%AC%E9%BA%97%E9%85%92%E5%BA%97%202F%20%E9%87%91%E8%90%B1%E5%BB%B3%EF%BC%88%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A3%AB%E6%9E%97%E5%8D%80%E4%B8%AD%E5%B1%B1%E5%8C%97%E8%B7%AF%E4%BA%94%E6%AE%B5470%E5%B7%B78%E8%99%9F%EF%BC%89" target="_blank" rel="noopener" aria-label="加入 Google 行事曆：Martin &amp; Ruby 婚禮，2027 年 4 月 24 日 11:30 至 15:00（新分頁）">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M12 12.5v6M9 15.5h6"/></svg>
+        加入 Google 行事曆
+      </a>
+      <button class="maps-btn" type="button" id="ics-btn" aria-label="加入 iPhone 行事曆：Martin &amp; Ruby 婚禮，2027 年 4 月 24 日 11:30 至 15:00">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M12 12.5v6M9 15.5h6"/></svg>
+        加入 iPhone 行事曆
+      </button>
+    </div>
   </div>
 
   <p class="f-slogan"><span class="slogan-en">Home in your arms.</span><span class="slogan-sep" aria-hidden="true">｜</span>手裡是花束，懷裡是歸宿</p>
@@ -1407,6 +1423,85 @@
     form.style.display = "none";
     successPanel.classList.add("show");
     successPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  /* ---------- add to calendar: .ics for iPhone / Apple Calendar ----------
+     11:30–15:00 Asia/Taipei written in UTC (03:30–07:00Z) so every
+     calendar app shows the right local time without a VTIMEZONE block.
+     iOS Safari (and in-app webviews like LINE) ignore Blob + a.download,
+     so on iOS we navigate to a data:text/calendar URI instead, which
+     makes iOS show the add-to-calendar preview sheet. Other platforms
+     keep the Blob download of a named .ics file. */
+  var icsBtn = document.getElementById("ics-btn");
+  if (icsBtn) {
+    function utcStamp(d){
+      function p(n){ return (n < 10 ? "0" : "") + n; }
+      return d.getUTCFullYear() + p(d.getUTCMonth() + 1) + p(d.getUTCDate()) +
+             "T" + p(d.getUTCHours()) + p(d.getUTCMinutes()) + p(d.getUTCSeconds()) + "Z";
+    }
+    /* RFC 5545: fold lines at 75 octets, continuation lines start with a space */
+    function foldLine(line){
+      var out = "", len = 0, i, ch, bytes;
+      for (i = 0; i < line.length; i++) {
+        ch = line.charAt(i);
+        bytes = ch.charCodeAt(0) < 128 ? 1 : 3;
+        if (len + bytes > 73) {
+          /* never split a \n escape across the fold */
+          if (out.charAt(out.length - 1) === "\\") {
+            out = out.slice(0, -1) + "\r\n \\";
+            len = 2;
+          } else {
+            out += "\r\n ";
+            len = 1;
+          }
+        }
+        out += ch;
+        len += bytes;
+      }
+      return out;
+    }
+    icsBtn.addEventListener("click", function(){
+      var lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Martin & Ruby//Wedding Invitation//ZH",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        "BEGIN:VEVENT",
+        "UID:martin-ruby-wedding-20270424@dc03302000-spec.github.io",
+        "DTSTAMP:" + utcStamp(new Date()),
+        "DTSTART:20270424T033000Z",
+        "DTEND:20270424T070000Z",
+        "SUMMARY:Martin & Ruby 婚禮",
+        "LOCATION:台北士林萬麗酒店 2F 金萱廳（台北市士林區中山北路五段470巷8號）",
+        "DESCRIPTION:文定儀式 10:30\\n迎賓入席 11:30\\n準時開席 12:00\\n\\n邀請函：https://dc03302000-spec.github.io/wedding-invitation/",
+        "URL:https://dc03302000-spec.github.io/wedding-invitation/",
+        "BEGIN:VALARM",
+        "ACTION:DISPLAY",
+        "DESCRIPTION:明天是 Martin & Ruby 的婚禮",
+        "TRIGGER:-P1D",
+        "END:VALARM",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ];
+      var ics = lines.map(foldLine).join("\r\n") + "\r\n";
+      var isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) ||
+                  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      if (isIOS) {
+        window.location.assign(
+          "data:text/calendar;charset=utf-8," + encodeURIComponent(ics));
+        return;
+      }
+      var blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "Martin-Ruby-Wedding.ics";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    });
   }
 
   /* ---------- copy invitation link ---------- */
