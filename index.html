@@ -855,7 +855,7 @@
       <div class="conditional" id="email-conditional" aria-hidden="true">
         <div class="field">
           <label for="f-email">收件信箱<span class="en">Email</span><span class="req" id="email-req" hidden>*</span></label>
-          <input id="f-email" name="entry.512729804" type="email" inputmode="email" autocomplete="email" placeholder="例：yourname@example.com" disabled />
+          <input id="f-email" name="entry.512729804" type="email" inputmode="email" autocomplete="email" aria-label="收件信箱 Email" placeholder="例：yourname@example.com" disabled />
         </div>
       </div>
 
@@ -1146,10 +1146,12 @@
     updateMailingFields();
   }
   /* recipient email is needed only for the e-invitation: shown and
-     required when 「電子喜帖即可」 is chosen, hidden (and disabled, so a
-     previously typed address is neither submitted nor lost if the
-     guest switches back) for every other invitation choice. The same
-     needsEmail() drives the submit validation. */
+     required whenever 「電子喜帖即可」 is chosen — attending or not
+     （出席／不克出席 alike; attendance never gates this field) — and
+     hidden (and disabled, so a previously typed address is neither
+     submitted nor lost if the guest switches back) for every other
+     invitation choice. The same needsEmail() drives the submit
+     validation, so the field is required in both attendance states. */
   var emailConditional = document.getElementById("email-conditional");
   var emailReq = document.getElementById("email-req");
   function needsEmail(){
@@ -1227,11 +1229,13 @@
     updateProxyHint();
     updateMailingFields();
   });
-  invitation.addEventListener("change", function(){
+  function onInvitationChange(){
     updateEmailField();
     updateMailingFields();
-  });
-  attend.addEventListener("change", function(){
+  }
+  invitation.addEventListener("change", onInvitationChange);
+  invitation.addEventListener("input", onInvitationChange);
+  function onAttendChange(){
     if (attend.value === "不克出席") {
       guests.value = "";
       veg.value = "";
@@ -1239,9 +1243,20 @@
     }
     updateInvitationCakeOptions();
     updateConditional();
-  });
+  }
+  attend.addEventListener("change", onAttendChange);
+  attend.addEventListener("input", onAttendChange);
   updateInvitationCakeOptions();
   updateConditional();
+  /* Browsers may restore select values (bfcache / form restoration)
+     without firing change/input, which would leave the conditional
+     fields — the e-invitation email included — out of sync with the
+     restored choices. Re-sync on pageshow so 「電子喜帖即可」 always
+     shows the required email field, attending or not. */
+  window.addEventListener("pageshow", function(){
+    updateInvitationCakeOptions();
+    updateConditional();
+  });
 
   function showError(msg){
     errorBox.textContent = msg;
