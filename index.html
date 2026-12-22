@@ -420,8 +420,9 @@
     padding:11px 16px;margin:-6px 0 20px;
   }
   .field label .req[hidden]{display:none}
-  .field-hint{display:none;font-size:.88rem;color:var(--tan-deep);letter-spacing:.06em;margin:8px 0 0}
-  .field-hint.show{display:block}
+  .proxy-field{display:flex;align-items:center;gap:14px}
+  .proxy-field label{margin:0;white-space:nowrap}
+  .proxy-field input{flex:1;min-width:0}
   .form-error{
     display:none;background:rgba(168,87,81,.12);border:1px solid rgba(168,87,81,.45);
     color:var(--brick);border-radius:14px;padding:13px 18px;margin-bottom:22px;font-size:.96rem;letter-spacing:.05em;
@@ -875,10 +876,20 @@
         </div>
       </div>
 
+      <!-- proxy pickup: the 「親友代領：」 name field appears (and is
+           required) only when 「無法出席，請親友代領」 is chosen; the
+           guest just fills in the name, and on submit it is prepended
+           to the message below as 「親友代領：姓名」 -->
+      <div class="conditional" id="proxy-conditional" aria-hidden="true">
+        <div class="field proxy-field">
+          <label for="f-proxy-name">親友代領<span class="req" id="proxy-req" hidden>*</span>：</label>
+          <input id="f-proxy-name" type="text" autocomplete="name" aria-label="親友代領姓名" placeholder="請填寫代領親友姓名" disabled />
+        </div>
+      </div>
+
       <div class="field">
         <label for="f-msg">飲食忌口、特殊需求或給新人的祝福<span class="en">Message</span></label>
         <textarea id="f-msg" name="entry.1706419983" placeholder="飲食忌口、特殊需求，或想對我們說的話，都歡迎寫在這裡"></textarea>
-        <p class="field-hint" id="proxy-hint">請註明代領親友姓名，方便我們當天交給他／她。</p>
       </div>
 
       <button class="submit-btn" id="submit-btn" type="submit">送出回函<span class="en">Submit</span></button>
@@ -1141,7 +1152,7 @@
       : attend.value === "不克出席" ? "absent" : "undecided";
     rebuildOptions(invitation, invitationOptions[state]);
     rebuildOptions(cake, cakeOptions[state]);
-    updateProxyHint();
+    updateProxyField();
     updateEmailField();
     updateMailingFields();
   }
@@ -1205,9 +1216,9 @@
       mailingNote.textContent = "您選擇郵寄" + items.join("與") +
         "，煩請填寫下方收件地址與聯絡電話。";
     } else if (proxy && invitation.value) {
-      mailingNote.textContent = "親友代領不需要填寫地址與電話，請於下方備註註明代領親友姓名即可。";
+      mailingNote.textContent = "親友代領不需要填寫地址與電話，請於下方「親友代領」欄位填寫代領親友姓名即可。";
     } else if (proxy) {
-      mailingNote.textContent = "親友代領的喜餅不需要填寫地址；如喜帖需郵寄，選擇「郵寄紙本喜帖」後再填收件地址與電話即可。";
+      mailingNote.textContent = "親友代領的喜餅不需要填寫地址，請於下方「親友代領」欄位填寫代領親友姓名；如喜帖需郵寄，選擇「郵寄紙本喜帖」後再填收件地址與電話即可。";
     } else if (invitation.value && cake.value) {
       mailingNote.textContent = "您選擇的方式不需要郵寄，免填收件地址與聯絡電話。";
     } else {
@@ -1215,20 +1226,34 @@
     }
   }
   /* proxy pickup needs no mailing address, but we need to know who
-     is picking the cake up: prompt for that name in the message field */
-  var proxyHint = document.getElementById("proxy-hint");
-  var msgPlaceholderDefault = msg.getAttribute("placeholder");
-  function updateProxyHint(){
-    var proxy = cake.value === "無法出席，請親友代領";
-    if (proxyHint) proxyHint.classList.toggle("show", proxy);
-    msg.setAttribute("placeholder", proxy
-      ? "請註明代領親友姓名；飲食忌口、特殊需求或祝福也歡迎寫在這裡"
-      : msgPlaceholderDefault);
+     is picking the cake up: the 「親友代領：」 name field above the
+     message field is shown and required only for that cake choice,
+     and hidden (and disabled, so a previously typed name is neither
+     submitted nor lost if the guest switches back) otherwise. The
+     input has no name of its own — on submit the name is prepended
+     to the message as 「親友代領：姓名」, with the guest's blessing
+     following it. The same needsProxyName() drives validation. */
+  var proxyConditional = document.getElementById("proxy-conditional");
+  var proxyName = document.getElementById("f-proxy-name");
+  var proxyReq = document.getElementById("proxy-req");
+  function needsProxyName(){
+    return cake.value === "無法出席，請親友代領";
   }
-  cake.addEventListener("change", function(){
-    updateProxyHint();
+  function updateProxyField(){
+    var show = needsProxyName();
+    proxyConditional.classList.toggle("show", show);
+    proxyConditional.setAttribute("aria-hidden", show ? "false" : "true");
+    proxyName.disabled = !show;
+    proxyName.required = show;
+    proxyName.setAttribute("aria-required", show ? "true" : "false");
+    proxyReq.hidden = !show;
+  }
+  function onCakeChange(){
+    updateProxyField();
     updateMailingFields();
-  });
+  }
+  cake.addEventListener("change", onCakeChange);
+  cake.addEventListener("input", onCakeChange);
   function onInvitationChange(){
     updateEmailField();
     updateMailingFields();
@@ -1319,6 +1344,12 @@
     if (mailingRequired && !phone.value.trim()) {
       ev.preventDefault(); showError("請填寫聯絡電話，方便我們寄送喜帖／喜餅。"); return;
     }
+    /* proxy pickup needs the name of who is picking the cake up —
+       same needsProxyName() that shows/hides the field above */
+    var proxyNameValue = needsProxyName() ? proxyName.value.trim() : "";
+    if (needsProxyName() && !proxyNameValue) {
+      ev.preventDefault(); showError("請填寫代領親友姓名，方便我們當天交給他／她。"); return;
+    }
 
     /* no guests selected: keep the hidden dietary / child-seat answers empty */
     if (guests.value === "") {
@@ -1341,10 +1372,17 @@
        the same name (the e-invitation recipient email included, as
        entry.512729804), so send each actual value as-is; unanswered
        optional questions are omitted, as Google's own form does,
-       rather than sent as empty strings. */
+       rather than sent as empty strings. The one exception is the
+       proxy name, which has no question of its own: it goes at the
+       start of the message as 「親友代領：姓名」, with the guest's
+       blessing following on the next line (or alone when the
+       blessing is left blank). */
     var body = new URLSearchParams();
     new FormData(form).forEach(function(value, key){
       var text = String(value).trim();
+      if (proxyNameValue && key === msg.name) {
+        text = "親友代領：" + proxyNameValue + (text ? "\n" + text : "");
+      }
       if (text !== "") body.append(key, text);
     });
 
