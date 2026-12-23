@@ -695,54 +695,85 @@
      and once the seal is made it lifts away and fades */
   .seal-stamp{
     position:absolute;left:50%;bottom:calc(50% - 6px);z-index:2;
-    width:56px;height:88px;pointer-events:none;
-    transform:translate(-50%,-24px) rotate(-5deg);
+    width:46px;height:98px;pointer-events:none;
+    transform:translate(-50%,-24px) rotate(-3deg);
     transform-origin:50% 100%;
-    filter:drop-shadow(0 14px 14px rgba(96,64,30,.28));
+    filter:drop-shadow(0 12px 12px rgba(96,64,30,.22));
     transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .5s ease,filter .5s ease;
   }
   .seal-letter.pressing .seal-stamp{
     transform:translate(-50%,16px) rotate(0deg);
-    filter:drop-shadow(0 4px 6px rgba(96,64,30,.3));
+    filter:drop-shadow(0 3px 5px rgba(96,64,30,.26));
     transition:transform 1s cubic-bezier(.3,.6,.4,1),filter 1s ease;
   }
   .seal-letter.sealed .seal-stamp{
-    transform:translate(-50%,-44px) rotate(5deg);
+    transform:translate(-50%,-44px) rotate(4deg);
     opacity:0;
     transition:transform .8s cubic-bezier(.22,1,.36,1),opacity .7s ease .1s;
   }
+  /* slim turned handle in warm golden-brown wood: a soft teardrop
+     grip with a fine vertical grain and one quiet highlight */
   .stamp-knob{
-    position:absolute;left:50%;top:0;width:34px;height:40px;
+    position:absolute;left:50%;top:0;width:27px;height:45px;
     transform:translateX(-50%);
-    border-radius:50% 50% 46% 46%/58% 58% 38% 38%;
+    border-radius:50% 50% 44% 44%/64% 64% 30% 30%;
     background:
-      radial-gradient(circle at 34% 24%,rgba(255,232,200,.75),rgba(255,232,200,0) 46%),
-      linear-gradient(100deg,#8a5a36 0%,#b07c4e 34%,#96653c 62%,#6f4525 100%);
-    box-shadow:inset 0 -8px 12px rgba(62,36,16,.45),inset 0 3px 5px rgba(255,238,214,.5);
+      linear-gradient(90deg,rgba(255,238,214,.55) 0%,rgba(255,238,214,0) 34%),
+      repeating-linear-gradient(90deg,rgba(96,58,28,.10) 0 1px,rgba(96,58,28,0) 1px 5px),
+      linear-gradient(100deg,#a9764a 0%,#c99a67 36%,#b07c4e 64%,#8a5a36 100%);
+    box-shadow:
+      inset 0 -9px 13px rgba(78,46,20,.38),
+      inset 0 3px 5px rgba(255,240,218,.55),
+      inset -4px 0 7px rgba(78,46,20,.22);
+  }
+  .stamp-knob::before{
+    content:"";position:absolute;left:5px;top:6px;width:5px;height:26px;
+    border-radius:50%;background:rgba(255,242,222,.5);filter:blur(2px);
+  }
+  /* a hairline groove where the grip meets the stem */
+  .stamp-knob::after{
+    content:"";position:absolute;left:3px;right:3px;bottom:5px;height:1px;
+    background:rgba(78,46,20,.32);
+    box-shadow:0 1px 0 rgba(255,238,214,.35);
   }
   .stamp-neck{
-    position:absolute;left:50%;top:36px;width:17px;height:24px;
+    position:absolute;left:50%;top:42px;width:13px;height:27px;
     transform:translateX(-50%);
-    background:linear-gradient(90deg,#6f4525,#a9744a 38%,#8a5a36 68%,#5d3a1f);
-    box-shadow:inset 0 -4px 6px rgba(62,36,16,.4);
-  }
-  .stamp-collar{
-    position:absolute;left:50%;top:57px;width:36px;height:9px;
-    transform:translateX(-50%);border-radius:4px;
-    background:linear-gradient(180deg,#e8cd9c,#c39a5f 55%,#96703d);
-    box-shadow:inset 0 1px 0 rgba(255,246,226,.8),0 2px 4px rgba(96,64,30,.3);
-  }
-  .stamp-base{
-    position:absolute;left:50%;bottom:0;width:56px;height:23px;
-    transform:translateX(-50%);
-    border-radius:50%/62% 62% 38% 38%;
+    clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);
     background:
-      radial-gradient(ellipse at 36% 22%,rgba(255,232,200,.55),rgba(255,232,200,0) 52%),
-      linear-gradient(180deg,#7c4f2c 0%,#5d3a1f 72%,#4a2d17 100%);
+      linear-gradient(90deg,rgba(255,238,214,.4) 0%,rgba(255,238,214,0) 36%),
+      linear-gradient(90deg,#8a5a36,#bd8a58 42%,#9c6c40 70%,#74481f);
+    box-shadow:inset 0 -4px 6px rgba(62,36,16,.35);
+  }
+  /* the fine gold ring between wood and brass */
+  .stamp-collar{
+    position:absolute;left:50%;top:67px;width:31px;height:5px;
+    transform:translateX(-50%);border-radius:3px;
+    background:linear-gradient(180deg,#f2ddae 0%,#d9b57e 38%,#b98f56 72%,#96703d 100%);
     box-shadow:
-      inset 0 2px 3px rgba(255,238,214,.45),
-      inset 0 -3px 0 rgba(195,154,95,.85),
-      0 3px 6px rgba(96,64,30,.32);
+      inset 0 1px 0 rgba(255,250,234,.9),
+      inset 0 -1px 0 rgba(90,60,26,.45),
+      0 1px 3px rgba(96,64,30,.28);
+  }
+  /* flat brass die: a shallow disc with a polished rim, its face
+     resting squarely on the wax when pressed */
+  .stamp-base{
+    position:absolute;left:50%;bottom:0;width:52px;height:22px;
+    transform:translateX(-50%);
+    border-radius:50% 50% 46% 46%/78% 78% 26% 26%;
+    background:
+      radial-gradient(ellipse at 36% 14%,rgba(255,246,226,.7),rgba(255,246,226,0) 54%),
+      linear-gradient(180deg,#c8a468 0%,#a67c46 44%,#86602f 78%,#6f4e24 100%);
+    box-shadow:
+      inset 0 2px 3px rgba(255,248,232,.65),
+      inset 0 -4px 0 rgba(240,220,180,.8),
+      inset 0 -5px 0 rgba(90,60,26,.4),
+      inset -5px 0 8px rgba(90,60,26,.24),
+      0 3px 6px rgba(96,64,30,.28);
+  }
+  .stamp-base::before{
+    content:"";position:absolute;left:7px;right:7px;top:3px;height:8px;
+    border-radius:50%;background:rgba(255,248,232,.34);filter:blur(1px);
   }
   .seal-hint{
     margin:32px 0 0;min-height:1.75em;
@@ -804,7 +835,7 @@
   /* warm glow that blooms behind the card as it rises */
   .cover::after{
     content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;
-    background:radial-gradient(56% 40% at 50% 42%,rgba(233,216,188,.45),rgba(233,216,188,0) 72%);
+    background:radial-gradient(56% 40% at 50% 46%,rgba(233,216,188,.45),rgba(233,216,188,0) 72%);
     transition:opacity 2.2s ease 1.3s;
   }
   .cover.opening::after{opacity:1}
@@ -818,7 +849,7 @@
   .cover-inner{
     position:relative;z-index:1;
     height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    padding:28px 20px calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    padding:54px 20px calc(60px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     text-align:center;
   }
   .cover-inner>*{flex:none}
@@ -855,10 +886,11 @@
   @keyframes cover-fade{
     from{opacity:0;transform:translateY(10px)}
   }
-  /* while opening the envelope settles down a touch as the card rises */
+  /* while opening the envelope settles well down as the card rises,
+     so the card's names and date stay clear of the top of the scene */
   .cover.opening .envelope{
     animation:none;
-    transform:translateY(26px) scale(.985);
+    transform:translateY(44px) scale(.985);
     transition:transform 2.4s cubic-bezier(.22,1,.36,1) 1s;
   }
   .env-back{
@@ -921,7 +953,7 @@
     font-size:1.02rem;letter-spacing:.42em;text-indent:.42em;
     color:#a87f52;white-space:nowrap;
   }
-  .cover.opening .env-card{transform:translateY(-73%);z-index:6}
+  .cover.opening .env-card{transform:translateY(-62%);z-index:6}
   /* full front panel: the card stays hidden behind it until it
      rises out of the top; the side-fold diagonals meet the flap
      edges at the seal, like a real envelope front */
@@ -1032,7 +1064,7 @@
   }
   /* caption, script and hint surface as the envelope grows */
   .baduyao-caption{
-    margin:12px 0 0;font-size:.86rem;
+    margin:10px 0 0;font-size:.86rem;
     letter-spacing:.34em;text-indent:.34em;color:#a98a63;
     opacity:0;transform:translateY(10px);
     transition:opacity .9s ease 1.15s,transform .9s ease 1.15s;
@@ -1051,13 +1083,13 @@
     opacity:0;transform:translateY(10px);transition-delay:0s;
   }
   .cover-script{
-    margin:20px 0 0;font-family:"Alex Brush","Snell Roundhand","Apple Chancery",cursive;line-height:1.15;
+    margin:14px 0 0;font-family:"Alex Brush","Snell Roundhand","Apple Chancery",cursive;line-height:1.15;
     font-size:clamp(1.9rem,8vw,2.4rem);color:#b08d5f;
     opacity:0;transform:translateY(10px);
     transition:opacity .9s ease 1.3s,transform .9s ease 1.3s;
   }
   .cover-hint{
-    margin:18px 0 0;display:flex;flex-direction:column;align-items:center;gap:13px;
+    margin:12px 0 0;display:flex;flex-direction:column;align-items:center;gap:13px;
     font-size:.85rem;letter-spacing:.34em;text-indent:.34em;color:#a79a86;
     opacity:0;transform:translateY(10px);
     transition:opacity .9s ease 1.45s,transform .9s ease 1.45s;
@@ -1099,12 +1131,13 @@
   }
   @media (max-height:720px){
     .cover{--env-w:min(72vw,320px,36vh);--stage-w:min(78vw,310px,34vh)}
-    .cover-inner{padding-top:16px;padding-bottom:calc(58px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .cover-inner{padding-top:34px;padding-bottom:calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
     .cover-kicker{margin-bottom:12px}
     .env-card{padding-top:12px}
     .env-card-names{font-size:1.9rem}
     .env-card-rule{margin:8px auto 7px}
-    .cover.opening .env-card{transform:translateY(-68%)}
+    .cover.opening .envelope{transform:translateY(34px) scale(.985)}
+    .cover.opening .env-card{transform:translateY(-60%)}
     .baduyao{margin-top:2px}
     .baduyao-caption{margin-top:8px}
     .cover-script{margin-top:8px;font-size:1.7rem}
