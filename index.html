@@ -814,6 +814,11 @@
        in the little dog's mouth in the video's last frame,
        below and right of its resting place */
     --env-w:min(88vw,440px,44vh);
+    /* the seal keeps its designed proportion of the envelope
+       (66px on the full 440px envelope) when a short viewport
+       shrinks the envelope, so the guest's name below it
+       always has room inside the envelope */
+    --wax:min(66px,calc(var(--env-w)*.15));
     --stage-w:min(92vw,430px,42vh);
     --mouth-x:calc(var(--stage-w)*.18);
     --mouth-y:calc(var(--env-w)*.316 + var(--stage-w)*.38 + 2px);
@@ -993,7 +998,7 @@
   /* one whole champagne-gold wax seal: it lifts away intact, never splits */
   .wax{
     position:absolute;left:50%;top:60%;z-index:5;
-    width:66px;height:66px;transform:translate(-50%,-50%);
+    width:var(--wax);height:var(--wax);transform:translate(-50%,-50%);
     border-radius:47% 53% 54% 46%/52% 47% 53% 48%;
     background:radial-gradient(circle at 32% 26%,#f0dcb4,#d9b57e 38%,#c39a5f 62%,#a67c46 86%,#8a6536);
     box-shadow:
@@ -1007,10 +1012,10 @@
   .wax::before,.wax::after{
     content:"";position:absolute;border-radius:50%;pointer-events:none;
   }
-  .wax::before{inset:6px;border:1px solid rgba(255,243,222,.55)}
-  .wax::after{inset:10px;border:1px solid rgba(90,55,25,.2)}
+  .wax::before{inset:calc(var(--wax)*.09);border:1px solid rgba(255,243,222,.55)}
+  .wax::after{inset:calc(var(--wax)*.15);border:1px solid rgba(90,55,25,.2)}
   .wax svg{
-    position:absolute;left:50%;top:50%;width:27px;height:27px;
+    position:absolute;left:50%;top:50%;width:calc(var(--wax)*.41);height:calc(var(--wax)*.41);
     transform:translate(-50%,-50%);
     filter:drop-shadow(0 1px 1px rgba(80,48,20,.55));
   }
@@ -1019,20 +1024,27 @@
     transform:translate(-50%,calc(-50% - 34px)) scale(.94) rotate(-3deg);
     opacity:0;
   }
+  /* TO + the guest's name, centred in the band between the
+     bottom of the seal and the bottom edge of the envelope
+     (band centre: 80% + a quarter of the seal), with the type
+     capped by the envelope's own width — so when a short
+     viewport shrinks the envelope the name shrinks with it
+     and never spills past the envelope's lower edge */
   .env-guest{
-    position:absolute;left:8%;right:8%;top:calc(60% + 38px);z-index:6;
-    margin:0;text-align:center;line-height:1.45;
-    font-size:clamp(1rem,4.6vw,1.18rem);font-weight:500;
+    position:absolute;left:8%;right:8%;top:calc(80% + var(--wax)/4);z-index:6;
+    transform:translateY(-50%);
+    margin:0;text-align:center;line-height:1.35;
+    font-size:min(clamp(1rem,4.6vw,1.18rem),calc(var(--env-w)*.052));font-weight:500;
     letter-spacing:.5em;text-indent:.5em;color:#55483a;
     text-shadow:0 1px 0 rgba(255,255,255,.65);
     overflow-wrap:anywhere;transition:opacity .9s ease .15s;
   }
   .env-guest::before{
-    content:"TO";display:block;margin-bottom:5px;
+    content:"TO";display:block;margin-bottom:4px;line-height:1.3;
     font-family:var(--serif-en);font-size:.62rem;font-weight:500;
     letter-spacing:.55em;text-indent:.55em;color:#b08d5f;
   }
-  .env-guest.long{font-size:.98rem;letter-spacing:.2em;text-indent:.2em}
+  .env-guest.long{font-size:min(.98rem,calc(var(--env-w)*.042));letter-spacing:.2em;text-indent:.2em}
   .cover.opening .env-guest{opacity:0}
   /* 小狗, the couple's long-haired dachshund, whole and real:
      a short video (baduyao.mp4) of him walking in from the
@@ -1057,7 +1069,7 @@
     mask-composite:intersect;
     transition:transform 1.6s cubic-bezier(.22,1,.36,1) .85s,opacity 1.1s ease 3.3s;
   }
-  .baduyao video{
+  .baduyao video,.baduyao .baduyao-freeze{
     position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;
     object-position:50% 50%;pointer-events:none;
     filter:brightness(1.09) saturate(.94);
@@ -2320,13 +2332,20 @@
   /* his walking sound lives only on this cover. Browsers refuse
      sound before the guest touches anything, so he walks in
      muted and the caption invites a tap; the first tap while he
-     is still walking turns the sound on. The moment the guest
-     opens the letter, skips, or fast-forwards, stopDogSound()
-     ends it for good — muted, paused, then unloaded with the
-     cover — so it can never surface on the invitation under
-     the music. */
+     is still walking turns the sound on. The moment he arrives,
+     or the guest opens the letter, skips, or enters the
+     invitation, killDogVideo() ends the sound for good: muted
+     and paused in the same instant, the current frame frozen
+     onto a canvas so he stays exactly as he was, then the
+     video itself unloaded (sources removed, load() called).
+     Muting alone was not enough — on some phones the walking
+     sound leaked onto the invitation and played under the
+     piano — so after this point there is no video left that
+     could make a sound; the main page music is music.mp3 only. */
   var dogSoundOn = false;
   var dogDone = false;
+  var dogKilled = false;
+  var dogKillScheduled = false;
   function stopDogSound(){
     dogDone = true;
     dogSoundOn = false;
@@ -2335,9 +2354,57 @@
       dogVideo.volume = 0;
       dogVideo.setAttribute("muted", "");
     } catch (e) {}
+    try { dogVideo.pause(); } catch (e) {}
+  }
+  function freezeDogFrame(){
+    if (!dogVideo.parentNode || dogVideo.readyState < 2 || !dogVideo.videoWidth) return false;
+    try {
+      var c = document.createElement("canvas");
+      c.width = dogVideo.videoWidth;
+      c.height = dogVideo.videoHeight;
+      c.className = "baduyao-freeze";
+      c.setAttribute("aria-hidden", "true");
+      var cx = c.getContext("2d");
+      if (!cx) return false;
+      cx.drawImage(dogVideo, 0, 0, c.width, c.height);
+      dogVideo.parentNode.insertBefore(c, dogVideo);
+      return true;
+    } catch (e) { return false; }
+  }
+  function killDogVideo(){
+    stopDogSound();
+    if (dogKilled) return;
+    dogKilled = true;
+    var froze = freezeDogFrame();
+    try {
+      dogVideo.removeAttribute("src");
+      while (dogVideo.firstChild) dogVideo.removeChild(dogVideo.firstChild);
+      dogVideo.load();
+    } catch (e) {}
+    /* the frozen frame stands in for him; hide the unloaded
+       video so its poster (him mid-walk, off to the left)
+       never flashes in his place. If no frame could be frozen
+       the poster is all that is left to show, and it is silent. */
+    if (froze) dogVideo.style.display = "none";
+  }
+  /* resting on the last frame means a short seek first; unload
+     as soon as that seek lands (or shortly after, if the seeked
+     event never comes). He is already muted and paused by then,
+     so no walking sound can escape in the meantime. */
+  function scheduleKillAfterSeek(){
+    if (dogKilled || dogKillScheduled) return;
+    dogKillScheduled = true;
+    var done = false;
+    function finish(){
+      if (done) return;
+      done = true;
+      killDogVideo();
+    }
+    dogVideo.addEventListener("seeked", finish);
+    window.setTimeout(finish, 500);
   }
   function enableDogSound(){
-    if (dogDone || dogSoundOn) return false;
+    if (dogDone || dogKilled || dogSoundOn) return false;
     try {
       dogVideo.removeAttribute("muted");
       dogVideo.muted = false;
@@ -2393,20 +2460,28 @@
   var fallbackTimer = null;
   var refusedTimer = null;
   function restOnLastFrame(){
+    if (dogKilled) return;
+    /* resting means the walk is over: silence first, then seek
+       to the last frame and unload once it lands */
+    stopDogSound();
     try {
-      dogVideo.pause();
       if (dogVideo.duration && isFinite(dogVideo.duration)) {
         dogVideo.currentTime = Math.max(dogVideo.duration - 0.05, 0);
       }
     } catch (e) { /* poster / first frame still shows him */ }
+    scheduleKillAfterSeek();
   }
   function growEnvelope(){
     if (grown || opened) return;
     grown = true;
     if (fallbackTimer) window.clearTimeout(fallbackTimer);
     if (refusedTimer) window.clearTimeout(refusedTimer);
-    /* he has arrived: the walking sound ends here */
+    /* he has arrived: the walking sound ends here, and the
+       video is unloaded so it can never sound again — at once
+       if it ended by itself, otherwise once the rest seek lands */
     stopDogSound();
+    if (dogVideo.ended) killDogVideo();
+    else scheduleKillAfterSeek();
     cover.classList.remove("walking");
     cover.classList.add("grown");
     swapCaption("小狗陪你一起打開");
@@ -2436,6 +2511,7 @@
     try { playPromise = dogVideo.play(); } catch (e) { playPromise = null; }
     if (playPromise && playPromise.catch) {
       playPromise.catch(function(){
+        if (dogKilled || opened) return;
         /* autoplay refused: rest on the last frame and deliver */
         if (dogVideo.readyState >= 1) restOnLastFrame();
         else dogVideo.addEventListener("loadedmetadata", restOnLastFrame);
@@ -2462,26 +2538,22 @@
     return true;
   }
   function removeCover(){
-    try {
-      stopDogSound();
-      dogVideo.pause();
-      dogVideo.removeAttribute("src");
-      while (dogVideo.firstChild) dogVideo.removeChild(dogVideo.firstChild);
-      dogVideo.load();
-    } catch (e) {}
+    killDogVideo();
     document.body.classList.remove("cover-lock");
     window.scrollTo(0, 0);
     if (cover.parentNode) cover.parentNode.removeChild(cover);
   }
   function openCover(instant){
     if (opened) return;
-    /* opening, skipping or fast-forwarding: his walking sound
-       stops this instant and never reaches the invitation */
-    stopDogSound();
-    try { dogVideo.pause(); } catch (e) {}
     cover.classList.remove("walking");
-    /* still walking in: this tap just completes the delivery */
+    /* still walking in: this tap just completes the delivery
+       (fastForwardDelivery silences him at once, rests him on
+       his last frame, then unloads the video) */
     if (!instant && fastForwardDelivery()) return;
+    /* opening or skipping: his walking sound stops this instant
+       and the video is unloaded, so it never reaches the
+       invitation or mixes with the piano music there */
+    killDogVideo();
     opened = true;
     if (deliverTimer) window.clearTimeout(deliverTimer);
     if (fallbackTimer) window.clearTimeout(fallbackTimer);
@@ -2779,6 +2851,10 @@
   var bgMusic = document.getElementById("bg-music");
   var musicShown = false;
   function showMusicBtn(){
+    /* entering the invitation: the dog video is unloaded before
+       the music button ever appears, so the button can only
+       ever play the piano track (music.mp3), never his steps */
+    killDogVideo();
     if (musicShown || !musicBtn) return;
     musicShown = true;
     musicBtn.removeAttribute("hidden");
@@ -2826,6 +2902,9 @@
       }
     }
     musicBtn.addEventListener("click", function(){
+      /* this button controls the piano track and nothing else;
+         make doubly sure the dog video is gone before it plays */
+      killDogVideo();
       musicResumePending = false;
       if (bgMusic.paused) {
         document.querySelectorAll(".video-frame video").forEach(function(v){
