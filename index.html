@@ -9,7 +9,7 @@
 <meta name="description" content="Martin 名峻 & Ruby 茜茹 誠摯邀請您參加我們的婚宴 — 2027年4月24日 台北士林萬麗酒店" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Great+Vibes&family=Italiana&family=LXGW+WenKai+TC:wght@300;400&family=Noto+Serif+TC:wght@300;400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet" />
 <style>
   :root{
     --tan:#d4a373;
@@ -823,6 +823,12 @@
     --mouth-x:calc(var(--stage-w)*.18);
     --mouth-y:calc(var(--env-w)*.316 + var(--stage-w)*.38 + 2px);
     --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+    /* cover type, Korean-invitation style: Italiana's hairline
+       capitals for the English, WenKai's soft hand-written strokes
+       for the Chinese, Pinyon Script for the one script line */
+    --cover-en:"Italiana","Cormorant Garamond","Noto Serif TC",serif;
+    --cover-zh:"LXGW WenKai TC","Noto Serif TC",serif;
+    --cover-script:"Pinyon Script","Alex Brush","Snell Roundhand",cursive;
     position:fixed;inset:0;z-index:100;overflow:hidden;
     background:
       radial-gradient(90% 62% at 50% 38%,#fffefa 0%,rgba(255,254,250,0) 72%),
@@ -859,9 +865,9 @@
   }
   .cover-inner>*{flex:none}
   .cover-kicker{
-    margin:0 0 38px;font-family:var(--serif-en);font-weight:500;
-    font-size:.72rem;letter-spacing:.58em;text-indent:.58em;
-    text-transform:uppercase;color:#a98a63;
+    margin:0 0 38px;font-family:var(--cover-en);font-weight:400;
+    font-size:.82rem;letter-spacing:.64em;text-indent:.64em;
+    text-transform:uppercase;color:#ac8c64;white-space:nowrap;
     animation:cover-fade 1.3s ease .25s backwards;
     transition:opacity .9s ease;
   }
@@ -933,8 +939,8 @@
   .cover.opening .env-card>:nth-child(4){transition-delay:3.04s}
   .cover.opening .env-card>:nth-child(5){transition-delay:3.18s}
   .env-card-eyebrow{
-    margin:0;font-family:var(--serif-en);font-weight:500;line-height:1.4;
-    font-size:.64rem;letter-spacing:.48em;text-indent:.48em;
+    margin:0;font-family:var(--cover-en);font-weight:400;line-height:1.4;
+    font-size:.72rem;letter-spacing:.52em;text-indent:.52em;
     text-transform:uppercase;color:#b08d5f;white-space:nowrap;
   }
   .env-card-names{
@@ -944,8 +950,8 @@
   }
   .env-card-names .amp{font-size:.8em;color:#b08d5f;padding:0 .05em}
   .env-card-zh{
-    margin:0;font-size:.95rem;font-weight:500;line-height:1.5;
-    letter-spacing:.58em;text-indent:.58em;color:#6d6052;white-space:nowrap;
+    margin:0;font-family:var(--cover-zh);font-size:1rem;font-weight:400;line-height:1.5;
+    letter-spacing:.52em;text-indent:.52em;color:#6d6052;white-space:nowrap;
   }
   .env-card-rule{
     width:46px;height:1px;margin:10px auto 9px;
@@ -954,8 +960,8 @@
   .env-card .env-card-rule{transform:translateY(10px) scaleX(.3)}
   .cover.opening .env-card .env-card-rule{transform:translateY(0) scaleX(1)}
   .env-card-date{
-    margin:0;font-family:var(--serif-en);font-weight:500;line-height:1.4;
-    font-size:1.02rem;letter-spacing:.42em;text-indent:.42em;
+    margin:0;font-family:var(--cover-en);font-weight:400;line-height:1.4;
+    font-size:1.1rem;letter-spacing:.46em;text-indent:.46em;
     color:#a87f52;white-space:nowrap;
   }
   .cover.opening .env-card{transform:translateY(-62%);z-index:6}
@@ -1034,17 +1040,18 @@
     position:absolute;left:8%;right:8%;top:calc(80% + var(--wax)/4);z-index:6;
     transform:translateY(-50%);
     margin:0;text-align:center;line-height:1.35;
-    font-size:min(clamp(1rem,4.6vw,1.18rem),calc(var(--env-w)*.052));font-weight:500;
-    letter-spacing:.5em;text-indent:.5em;color:#55483a;
+    font-family:var(--cover-zh);
+    font-size:min(clamp(1.05rem,4.8vw,1.24rem),calc(var(--env-w)*.054));font-weight:400;
+    letter-spacing:.44em;text-indent:.44em;color:#5a4c3d;
     text-shadow:0 1px 0 rgba(255,255,255,.65);
     overflow-wrap:anywhere;transition:opacity .9s ease .15s;
   }
   .env-guest::before{
-    content:"TO";display:block;margin-bottom:4px;line-height:1.3;
-    font-family:var(--serif-en);font-size:.62rem;font-weight:500;
-    letter-spacing:.55em;text-indent:.55em;color:#b08d5f;
+    content:"TO";display:block;margin-bottom:6px;line-height:1.3;
+    font-family:var(--cover-en);font-size:.72rem;font-weight:400;
+    letter-spacing:.7em;text-indent:.7em;color:#b08d5f;
   }
-  .env-guest.long{font-size:min(.98rem,calc(var(--env-w)*.042));letter-spacing:.2em;text-indent:.2em}
+  .env-guest.long{font-size:min(1rem,calc(var(--env-w)*.044));letter-spacing:.18em;text-indent:.18em}
   .cover.opening .env-guest{opacity:0}
   /* 小狗, the couple's long-haired dachshund, whole and real:
      a short video (baduyao.mp4) of him walking in from the
@@ -1076,8 +1083,8 @@
   }
   /* caption, script and hint surface as the envelope grows */
   .baduyao-caption{
-    margin:10px 0 0;font-size:.86rem;
-    letter-spacing:.34em;text-indent:.34em;color:#a98a63;
+    margin:10px 0 0;font-family:var(--cover-zh);font-size:.94rem;font-weight:400;
+    letter-spacing:.36em;text-indent:.36em;color:#a5875f;white-space:nowrap;
     opacity:0;transform:translateY(10px);
     transition:opacity .9s ease 1.15s,transform .9s ease 1.15s;
   }
@@ -1095,14 +1102,15 @@
     opacity:0;transform:translateY(10px);transition-delay:0s;
   }
   .cover-script{
-    margin:14px 0 0;font-family:"Alex Brush","Snell Roundhand","Apple Chancery",cursive;line-height:1.15;
-    font-size:clamp(1.9rem,8vw,2.4rem);color:#b08d5f;
+    margin:10px 0 0;font-family:var(--cover-script);line-height:1.25;
+    font-size:clamp(2.35rem,9vw,2.95rem);letter-spacing:.01em;color:#b08d5f;white-space:nowrap;
     opacity:0;transform:translateY(10px);
     transition:opacity .9s ease 1.3s,transform .9s ease 1.3s;
   }
   .cover-hint{
-    margin:12px 0 0;display:flex;flex-direction:column;align-items:center;gap:13px;
-    font-size:.85rem;letter-spacing:.34em;text-indent:.34em;color:#a79a86;
+    margin:10px 0 0;display:flex;flex-direction:column;align-items:center;gap:13px;
+    font-family:var(--cover-zh);font-size:.9rem;font-weight:400;
+    letter-spacing:.36em;text-indent:.36em;color:#9f927e;white-space:nowrap;
     opacity:0;transform:translateY(10px);
     transition:opacity .9s ease 1.45s,transform .9s ease 1.45s;
   }
@@ -1126,8 +1134,8 @@
     position:absolute;z-index:3;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     transform:translateX(-50%);
     appearance:none;background:none;border:0;cursor:pointer;
-    font-family:var(--serif-tc);font-size:.88rem;letter-spacing:.4em;text-indent:.4em;
-    color:#a79a86;padding:12px 18px;
+    font-family:var(--cover-zh);font-size:.9rem;letter-spacing:.44em;text-indent:.44em;
+    color:#9f927e;padding:12px 18px;
     -webkit-tap-highlight-color:transparent;
     transition:opacity .9s ease,color .25s;
   }
@@ -1152,7 +1160,7 @@
     .cover.opening .env-card{transform:translateY(-60%)}
     .baduyao{margin-top:2px}
     .baduyao-caption{margin-top:8px}
-    .cover-script{margin-top:8px;font-size:1.7rem}
+    .cover-script{margin-top:6px;font-size:2.05rem}
     .cover-hint{margin-top:8px;gap:8px}
   }
   @media (prefers-reduced-motion:reduce){
@@ -2322,8 +2330,11 @@
      the flap opens slowly, the card rises, then the cover
      fades. A further tap while he is still walking fast-forwards
      to the delivered scene; 跳過 fades straight to the invitation.
-     Opening, skipping or fast-forwarding stops his sound at once,
-     so it never reaches the invitation under the music. ---------- */
+     His sound never cuts off abruptly: it eases down as he
+     arrives and fades out while the envelope grows (and likewise
+     fades, rather than stopping dead, on opening or skipping) —
+     but it is always fully gone, video unloaded, before the
+     invitation, so it never plays under the piano music. ---------- */
   var cover = document.getElementById("cover");
   var skip = document.getElementById("cover-skip");
   var envelope = cover.querySelector(".envelope");
@@ -2332,23 +2343,76 @@
   /* his walking sound lives only on this cover. Browsers refuse
      sound before the guest touches anything, so he walks in
      muted and the caption invites a tap; the first tap while he
-     is still walking turns the sound on. The moment he arrives,
-     or the guest opens the letter, skips, or enters the
-     invitation, killDogVideo() ends the sound for good: muted
-     and paused in the same instant, the current frame frozen
-     onto a canvas so he stays exactly as he was, then the
-     video itself unloaded (sources removed, load() called).
+     is still walking turns the sound on. It then fades instead
+     of cutting off: easing down over the last stretch of the
+     walk, continuing quietly while the envelope grows out of
+     his mouth, and only then ending. Opening, skipping or
+     fast-forwarding fade it out the same way. Every path still
+     ends in killDogVideo(): muted and paused, the current frame
+     frozen onto a canvas so he stays exactly as he was, then
+     the video itself unloaded (sources removed, load() called).
      Muting alone was not enough — on some phones the walking
      sound leaked onto the invitation and played under the
-     piano — so after this point there is no video left that
-     could make a sound; the main page music is music.mp3 only. */
+     piano — so after that point there is no video left that
+     could make a sound; the main page music is music.mp3 only.
+     The fade runs through a WebAudio gain node, because iOS
+     ignores the volume property on media elements; where
+     WebAudio is unavailable it falls back to fading volume. */
   var dogSoundOn = false;
   var dogDone = false;
   var dogKilled = false;
   var dogKillScheduled = false;
+  var dogLevel = 1;          /* current fade level, 0..1 */
+  var dogFadeToken = 0;      /* bumped to cancel a running fade */
+  var dogFadingOut = false;  /* a fade to silence + kill is running */
+  var dogTailFading = false; /* arrival fade while envelope grows */
+  var dogPreFadeStarted = false;
+  var dogAudioCtx = null;
+  var dogGain = null;
+  function setDogLevel(level){
+    dogLevel = Math.max(0, Math.min(1, level));
+    if (dogGain) {
+      try { dogGain.gain.value = dogLevel; } catch (e) {}
+    } else {
+      try { dogVideo.volume = dogLevel; } catch (e) {}
+    }
+  }
+  /* smoothstep fade of the walking sound to `to` over `ms`;
+     onDone runs once, even if animation frames are throttled */
+  function fadeDogSound(ms, to, onDone){
+    var token = ++dogFadeToken;
+    var from = dogLevel;
+    var start = null;
+    var finished = false;
+    function finish(){
+      if (finished || token !== dogFadeToken) return;
+      finished = true;
+      setDogLevel(to);
+      if (onDone) onDone();
+    }
+    if (ms <= 0 || from === to) { finish(); return; }
+    function step(now){
+      if (finished || token !== dogFadeToken) return;
+      if (start === null) start = now;
+      var t = Math.min(1, (now - start) / ms);
+      var eased = t * t * (3 - 2 * t);
+      setDogLevel(from + (to - from) * eased);
+      if (t < 1) window.requestAnimationFrame(step);
+      else finish();
+    }
+    window.requestAnimationFrame(step);
+    window.setTimeout(finish, ms + 120);
+  }
+  function cancelDogFade(){
+    dogFadeToken++;
+    dogFadingOut = false;
+    dogTailFading = false;
+  }
   function stopDogSound(){
+    cancelDogFade();
     dogDone = true;
     dogSoundOn = false;
+    setDogLevel(0);
     try {
       dogVideo.muted = true;
       dogVideo.volume = 0;
@@ -2356,8 +2420,26 @@
     } catch (e) {}
     try { dogVideo.pause(); } catch (e) {}
   }
+  /* fade to silence, then unload — used when the guest opens,
+     skips or fast-forwards while he can still be heard. With
+     no sound on there is nothing to fade, so kill at once
+     (which also freezes his frame for the opening scene). */
+  function fadeDogOutAndKill(ms){
+    if (dogKilled) return;
+    if (!dogSoundOn || dogDone) { killDogVideo(); return; }
+    dogFadingOut = true;
+    dogTailFading = false;
+    fadeDogSound(ms, 0, function(){
+      dogFadingOut = false;
+      killDogVideo();
+    });
+  }
   function freezeDogFrame(){
     if (!dogVideo.parentNode || dogVideo.readyState < 2 || !dogVideo.videoWidth) return false;
+    /* already frozen on his arrival frame: keep that pose, even
+       though the hidden video has since replayed its tail for
+       the sound fade and is showing an earlier moment */
+    if (dogVideo.parentNode.querySelector(".baduyao-freeze")) return true;
     try {
       var c = document.createElement("canvas");
       c.width = dogVideo.videoWidth;
@@ -2376,6 +2458,14 @@
     if (dogKilled) return;
     dogKilled = true;
     var froze = freezeDogFrame();
+    if (dogGain) {
+      try { dogGain.disconnect(); } catch (e) {}
+      dogGain = null;
+    }
+    if (dogAudioCtx) {
+      try { dogAudioCtx.close(); } catch (e) {}
+      dogAudioCtx = null;
+    }
     try {
       dogVideo.removeAttribute("src");
       while (dogVideo.firstChild) dogVideo.removeChild(dogVideo.firstChild);
@@ -2403,14 +2493,68 @@
     dogVideo.addEventListener("seeked", finish);
     window.setTimeout(finish, 500);
   }
+  /* route his sound through a gain node so it can fade on iOS,
+     where setting volume has no effect. Done inside the guest's
+     first tap, the gesture that also lets the context run. If
+     anything here fails, the sound still plays direct and the
+     fade falls back to the volume property. */
+  function routeDogAudio(){
+    if (dogGain || dogKilled) return;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    try {
+      dogAudioCtx = new AC();
+      var source = dogAudioCtx.createMediaElementSource(dogVideo);
+      dogGain = dogAudioCtx.createGain();
+      dogGain.gain.value = dogLevel;
+      source.connect(dogGain);
+      dogGain.connect(dogAudioCtx.destination);
+    } catch (e) {
+      dogGain = null;
+      if (dogAudioCtx) {
+        try { dogAudioCtx.close(); } catch (e2) {}
+        dogAudioCtx = null;
+      }
+    }
+  }
+  /* over the last stretch of the walk his sound already eases
+     down, so by the time he stops and the envelope lifts out
+     of his mouth it is quiet and can fade the rest of the way
+     while the envelope grows — no sudden silence */
+  function maybeStartDogPreFade(){
+    if (!dogSoundOn || dogDone || dogPreFadeStarted || dogTailFading) return;
+    var duration = dogVideo.duration;
+    if (!duration || !isFinite(duration)) return;
+    var remaining = duration - dogVideo.currentTime;
+    if (remaining > 2.4) return;
+    dogPreFadeStarted = true;
+    fadeDogSound(Math.max(remaining, 0.2) * 1000, 0.32, null);
+  }
   function enableDogSound(){
     if (dogDone || dogKilled || dogSoundOn) return false;
+    routeDogAudio();
+    if (dogAudioCtx && dogAudioCtx.state === "suspended") {
+      try {
+        var resumed = dogAudioCtx.resume();
+        if (resumed && resumed.catch) resumed.catch(function(){});
+      } catch (e) {}
+    }
+    /* joining late, already in the fade-down stretch: start at
+       the level the fade would have reached, not full blast */
+    dogLevel = 1;
+    var duration = dogVideo.duration;
+    if (duration && isFinite(duration)) {
+      var remaining = duration - dogVideo.currentTime;
+      if (remaining < 2.4) dogLevel = 0.32 + 0.68 * Math.max(remaining, 0) / 2.4;
+    }
     try {
       dogVideo.removeAttribute("muted");
       dogVideo.muted = false;
-      dogVideo.volume = 1;
+      dogVideo.volume = dogGain ? 1 : dogLevel;
     } catch (e) { return false; }
+    setDogLevel(dogLevel);
     dogSoundOn = true;
+    maybeStartDogPreFade();
     /* if autoplay was refused he may be standing still: this
        tap is the gesture that lets him walk in with sound */
     if (dogVideo.paused && !dogVideo.ended) {
@@ -2435,6 +2579,7 @@
   dogVideo.addEventListener("play", function(){
     if (dogDone) { stopDogSound(); try { dogVideo.pause(); } catch (e) {} }
   });
+  dogVideo.addEventListener("timeupdate", maybeStartDogPreFade);
   function swapCaption(text){
     if (!caption || caption.textContent === text) return;
     caption.classList.add("swap");
@@ -2476,12 +2621,37 @@
     grown = true;
     if (fallbackTimer) window.clearTimeout(fallbackTimer);
     if (refusedTimer) window.clearTimeout(refusedTimer);
-    /* he has arrived: the walking sound ends here, and the
-       video is unloaded so it can never sound again — at once
-       if it ended by itself, otherwise once the rest seek lands */
-    stopDogSound();
-    if (dogVideo.ended) killDogVideo();
-    else scheduleKillAfterSeek();
+    if (dogSoundOn && !dogDone && dogVideo.ended && freezeDogFrame()) {
+      /* he has arrived and the envelope is about to grow: keep
+         his sound going under the growth, fading to silence as
+         the envelope settles. The picture stays on his arrival
+         frame (frozen canvas); the video itself is hidden and
+         quietly replays its last seconds for the sound alone,
+         then is unloaded for good once the fade completes. */
+      dogTailFading = true;
+      dogVideo.style.opacity = "0";
+      try {
+        var duration = dogVideo.duration;
+        dogVideo.currentTime = (duration && isFinite(duration))
+          ? Math.max(duration - 3, 0) : 0;
+      } catch (e) {}
+      var tailPlay = null;
+      try { tailPlay = dogVideo.play(); } catch (e) { tailPlay = null; }
+      if (tailPlay && tailPlay.catch) tailPlay.catch(function(){
+        if (dogTailFading) killDogVideo();
+      });
+      fadeDogSound(2100, 0, function(){
+        dogTailFading = false;
+        killDogVideo();
+      });
+    } else {
+      /* no sound to fade (or the end was missed): silence and
+         unload as before — at once if it ended by itself,
+         otherwise once the rest seek lands */
+      stopDogSound();
+      if (dogVideo.ended) killDogVideo();
+      else scheduleKillAfterSeek();
+    }
     cover.classList.remove("walking");
     cover.classList.add("grown");
     swapCaption("小狗陪你一起打開");
@@ -2519,19 +2689,40 @@
       });
     }
   }
+  var fastForwardPending = false;
   function fastForwardDelivery(){
     if (delivered) return false;
+    /* a fade-out is already completing this delivery */
+    if (fastForwardPending) return true;
+    if (dogSoundOn && !dogDone && !grown) {
+      /* let his sound fade for a beat while he keeps walking,
+         then jump to the delivered scene — no hard cut */
+      fastForwardPending = true;
+      swapCaption("小狗陪你一起打開");
+      fadeDogSound(480, 0, function(){
+        fastForwardPending = false;
+        if (!opened) fastForwardDelivery();
+      });
+      return true;
+    }
     delivered = true;
     grown = true;
     if (deliverTimer) window.clearTimeout(deliverTimer);
     if (fallbackTimer) window.clearTimeout(fallbackTimer);
-    stopDogSound();
     cover.classList.remove("walking");
     if (caption) {
       caption.classList.remove("swap");
       caption.textContent = "小狗陪你一起打開";
     }
-    restOnLastFrame();
+    if (dogTailFading) {
+      /* tapped while the envelope was still growing and his
+         sound was fading under it: he is already frozen on his
+         arrival frame, so just let the fade finish quickly */
+      fadeDogOutAndKill(700);
+    } else {
+      stopDogSound();
+      restOnLastFrame();
+    }
     cover.classList.add("grown");
     cover.classList.add("delivered");
     cover.classList.add("fast");
@@ -2547,13 +2738,17 @@
     if (opened) return;
     cover.classList.remove("walking");
     /* still walking in: this tap just completes the delivery
-       (fastForwardDelivery silences him at once, rests him on
-       his last frame, then unloads the video) */
+       (his sound fades for a beat, then he rests on his last
+       frame and the video is unloaded) */
     if (!instant && fastForwardDelivery()) return;
-    /* opening or skipping: his walking sound stops this instant
-       and the video is unloaded, so it never reaches the
-       invitation or mixes with the piano music there */
-    killDogVideo();
+    /* opening or skipping: any sound still fading under the
+       envelope eases out with the opening (quickly, when
+       skipping) and the video is then unloaded, so it never
+       reaches the invitation or mixes with the piano there.
+       removeCover and the music button also kill it outright,
+       so the fade can never leak past the cover. */
+    if (reduceMotion) killDogVideo();
+    else fadeDogOutAndKill(instant ? 500 : 1400);
     opened = true;
     if (deliverTimer) window.clearTimeout(deliverTimer);
     if (fallbackTimer) window.clearTimeout(fallbackTimer);
@@ -2584,6 +2779,12 @@
     window.setTimeout(removeCover, 6000);
   }
   function coverTap(){
+    if (dogAudioCtx && dogAudioCtx.state === "suspended") {
+      try {
+        var resumed = dogAudioCtx.resume();
+        if (resumed && resumed.catch) resumed.catch(function(){});
+      } catch (e) {}
+    }
     /* first tap while he is still walking in: his sound comes
        on and he keeps coming; the next tap fast-forwards or
        opens the letter, exactly as before */
@@ -2853,8 +3054,12 @@
   function showMusicBtn(){
     /* entering the invitation: the dog video is unloaded before
        the music button ever appears, so the button can only
-       ever play the piano track (music.mp3), never his steps */
-    killDogVideo();
+       ever play the piano track (music.mp3), never his steps.
+       The one exception is a skip whose sound is still in its
+       half-second fade-out under the leaving cover: that fade
+       unloads the video itself moments later, removeCover is
+       the backstop, and tapping this button kills it first. */
+    if (!dogFadingOut) killDogVideo();
     if (musicShown || !musicBtn) return;
     musicShown = true;
     musicBtn.removeAttribute("hidden");
