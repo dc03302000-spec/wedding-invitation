@@ -547,12 +547,13 @@
     margin-top:11px;font-size:.85rem;letter-spacing:.24em;text-indent:.24em;color:#6f6657;
   }
 
-  /* ---------- closing letter: hold the wax, press your seal ----------
+  /* ---------- closing letter: hold the wax, press the stamp ----------
      The letter the guest opened at the start is answered here: a
      quiet sign-off, then a sealed white envelope in the same
      milk-white paper and hairline gold as the opening scene.
-     Holding the gold-brown wax for a second brings the stamp
-     down; the wax takes the guest's first character as a seal. */
+     A wooden-handled stamp hovers over the champagne-gold wax;
+     holding the wax for a second presses the stamp down and the
+     seal is carved with the guest's first character. */
   .seal-letter{
     --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
     max-width:560px;margin:66px auto 0;padding:0 4px;
@@ -603,10 +604,10 @@
   }
   .seal-env-flap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 
-  /* the wax blob and its press target */
+  /* the wax and its press target */
   .seal-wax-btn{
     position:absolute;left:50%;top:60%;z-index:5;
-    width:84px;height:84px;transform:translate(-50%,-50%);
+    width:96px;height:96px;transform:translate(-50%,-50%);
     appearance:none;background:none;border:0;padding:0;cursor:pointer;
     border-radius:50%;touch-action:none;
     user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
@@ -615,13 +616,13 @@
   .seal-wax-btn:focus-visible{outline:2px solid #b9834f;outline-offset:2px}
   /* a slow breathing ring invites the press, then rests */
   .seal-wax-btn::before{
-    content:"";position:absolute;inset:11px;border-radius:50%;pointer-events:none;
+    content:"";position:absolute;inset:2px;border-radius:50%;pointer-events:none;
     border:1px solid rgba(185,131,79,.45);
     animation:seal-breathe 2.6s ease-in-out infinite;
   }
   @keyframes seal-breathe{
     0%,100%{transform:scale(.94);opacity:0}
-    50%{transform:scale(1.07);opacity:.75}
+    50%{transform:scale(1.05);opacity:.75}
   }
   .seal-letter.pressing .seal-wax-btn::before,
   .seal-letter.sealed .seal-wax-btn::before{animation:none;opacity:0}
@@ -633,7 +634,7 @@
   .seal-ring-track{stroke:rgba(185,131,79,.16)}
   .seal-ring-prog{
     stroke:#b9834f;stroke-linecap:round;
-    stroke-dasharray:238.8;stroke-dashoffset:238.8;
+    stroke-dasharray:276.5;stroke-dashoffset:276.5;
     transform:rotate(-90deg);transform-origin:50% 50%;
     transition:stroke-dashoffset .35s ease;
   }
@@ -641,79 +642,107 @@
     stroke-dashoffset:0;transition:stroke-dashoffset 1s linear;
   }
   .seal-letter.sealed .seal-ring{opacity:0}
+
+  /* the champagne-gold wax blob waiting on the flap, the same
+     wax as the opening seal; it yields and spreads under the
+     stamp, then keeps the carved character */
   .seal-wax{
-    position:absolute;left:50%;top:50%;width:54px;height:54px;
+    position:absolute;left:50%;top:50%;width:74px;height:74px;
     transform:translate(-50%,-50%);
-    display:grid;place-items:center;
     border-radius:47% 53% 54% 46%/52% 47% 53% 48%;
-    background:radial-gradient(circle at 32% 26%,#e8cf9f,#cfa96e 42%,#b98d52 68%,#9a743f 88%,#82602f);
+    background:radial-gradient(circle at 32% 26%,#f0dcb4,#d9b57e 38%,#c39a5f 62%,#a67c46 86%,#8a6536);
     box-shadow:
-      0 8px 18px -6px rgba(122,90,50,.45),
-      0 3px 7px rgba(122,90,50,.24),
-      inset 0 2px 5px rgba(255,246,226,.65),
-      inset 0 -6px 11px rgba(96,64,30,.38);
-    transition:transform .45s cubic-bezier(.22,1,.36,1),border-radius .8s ease;
-  }
-  /* under the stamp the wax slowly yields and spreads */
-  .seal-letter.pressing .seal-wax{
-    transform:translate(-50%,-50%) scale(1.17,1.1);
-    transition:transform 1s cubic-bezier(.3,.6,.4,1),border-radius .8s ease;
-  }
-  /* pressed: a rounder seal with engraved rings and character */
-  .seal-letter.sealed .seal-wax{
-    transform:translate(-50%,-50%) scale(1.3);
-    border-radius:49% 51% 52% 48%/51% 49% 51% 49%;
-    transition:transform .7s cubic-bezier(.22,1,.36,1),border-radius .8s ease;
+      0 12px 24px -8px rgba(122,90,50,.45),
+      0 4px 9px rgba(122,90,50,.26),
+      inset 0 2px 6px rgba(255,246,226,.7),
+      inset 0 -7px 13px rgba(96,64,30,.4),
+      inset 0 0 0 1px rgba(255,242,220,.3);
+    pointer-events:none;
+    transition:transform .45s cubic-bezier(.22,1,.36,1);
   }
   .seal-wax::before,.seal-wax::after{
     content:"";position:absolute;border-radius:50%;pointer-events:none;
-    opacity:0;transform:scale(.82);
-    transition:opacity .5s ease .18s,transform .6s cubic-bezier(.22,1,.36,1) .18s;
   }
-  .seal-wax::before{inset:5px;border:1px solid rgba(255,243,222,.55)}
-  .seal-wax::after{inset:9px;border:1px solid rgba(90,55,25,.22)}
-  .seal-letter.sealed .seal-wax::before,
-  .seal-letter.sealed .seal-wax::after{opacity:1;transform:scale(1)}
+  .seal-wax::before{inset:6px;border:1px solid rgba(255,243,222,.55)}
+  .seal-wax::after{inset:10px;border:1px solid rgba(90,55,25,.2)}
+  /* under the stamp the wax flattens and spreads */
+  .seal-letter.pressing .seal-wax{
+    transform:translate(-50%,-50%) scale(1.14,.94);
+    transition:transform 1s cubic-bezier(.3,.6,.4,1);
+  }
+  .seal-letter.sealed .seal-wax{
+    transform:translate(-50%,-50%) scale(1.12);
+    transition:transform .7s cubic-bezier(.22,1,.36,1);
+  }
+  /* the carved character, pressed into the middle of the wax */
   .seal-char{
-    font-family:var(--serif-tc);font-weight:600;font-size:1.4rem;line-height:1;
-    color:rgba(84,52,20,.62);
-    text-shadow:0 1px 0 rgba(255,240,214,.5);
-    opacity:0;transform:scale(.68);
-    transition:opacity .5s ease .22s,transform .65s cubic-bezier(.22,1,.36,1) .22s;
+    position:absolute;left:50%;top:50%;
+    transform:translate(-50%,-50%) scale(.65);
+    font-family:var(--serif-tc);font-weight:600;font-size:30px;line-height:1;
+    color:rgba(74,45,18,.82);
+    text-shadow:0 1px 0 rgba(255,240,214,.55);
+    opacity:0;pointer-events:none;
+    transition:opacity .5s ease .2s,transform .65s cubic-bezier(.22,1,.36,1) .2s;
   }
-  .seal-letter.sealed .seal-char{opacity:1;transform:scale(1)}
-  /* 囍 is stroke-dense, so it sits a touch larger in the wax */
-  .seal-char.double{font-size:1.62rem}
+  .seal-letter.sealed .seal-char{
+    opacity:1;transform:translate(-50%,-50%) scale(1);
+  }
+  /* the double-happiness character is stroke-dense, so a touch larger */
+  .seal-char.double{font-size:34px}
 
-  /* the wooden stamp that comes down while the wax is held */
+  /* the wooden-handled stamp, hovering over the wax at a slight
+     tilt; holding the wax presses it straight down for a second,
+     and once the seal is made it lifts away and fades */
   .seal-stamp{
-    position:absolute;left:50%;top:60%;z-index:6;pointer-events:none;
-    display:flex;flex-direction:column;align-items:center;
-    opacity:0;transform:translate(-50%,calc(-100% - 46px));
-    transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .35s ease;
+    position:absolute;left:50%;bottom:calc(50% - 6px);z-index:2;
+    width:56px;height:88px;pointer-events:none;
+    transform:translate(-50%,-24px) rotate(-5deg);
+    transform-origin:50% 100%;
+    filter:drop-shadow(0 14px 14px rgba(96,64,30,.28));
+    transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .5s ease,filter .5s ease;
   }
   .seal-letter.pressing .seal-stamp{
-    opacity:1;transform:translate(-50%,calc(-100% + 10px));
-    transition:transform 1s cubic-bezier(.5,.05,.35,1),opacity .3s ease;
+    transform:translate(-50%,16px) rotate(0deg);
+    filter:drop-shadow(0 4px 6px rgba(96,64,30,.3));
+    transition:transform 1s cubic-bezier(.3,.6,.4,1),filter 1s ease;
   }
   .seal-letter.sealed .seal-stamp{
-    opacity:0;transform:translate(-50%,calc(-100% - 54px));
-    transition:transform .85s cubic-bezier(.22,1,.36,1) .12s,opacity .6s ease .12s;
+    transform:translate(-50%,-44px) rotate(5deg);
+    opacity:0;
+    transition:transform .8s cubic-bezier(.22,1,.36,1),opacity .7s ease .1s;
   }
   .stamp-knob{
-    width:34px;height:34px;border-radius:50%;
-    background:radial-gradient(circle at 34% 28%,#d9b285,#b98a58 52%,#8a6238 88%);
-    box-shadow:inset 0 -4px 7px rgba(80,50,20,.4),inset 0 2px 4px rgba(255,240,214,.55),0 4px 8px rgba(122,90,50,.25);
+    position:absolute;left:50%;top:0;width:34px;height:40px;
+    transform:translateX(-50%);
+    border-radius:50% 50% 46% 46%/58% 58% 38% 38%;
+    background:
+      radial-gradient(circle at 34% 24%,rgba(255,232,200,.75),rgba(255,232,200,0) 46%),
+      linear-gradient(100deg,#8a5a36 0%,#b07c4e 34%,#96653c 62%,#6f4525 100%);
+    box-shadow:inset 0 -8px 12px rgba(62,36,16,.45),inset 0 3px 5px rgba(255,238,214,.5);
   }
-  .stamp-handle{
-    width:22px;height:32px;margin-top:-7px;border-radius:5px 5px 7px 7px;
-    background:linear-gradient(90deg,#8a6238,#c49a68 38%,#a97c50 68%,#7d5830);
-    box-shadow:inset 0 -3px 5px rgba(80,50,20,.35);
+  .stamp-neck{
+    position:absolute;left:50%;top:36px;width:17px;height:24px;
+    transform:translateX(-50%);
+    background:linear-gradient(90deg,#6f4525,#a9744a 38%,#8a5a36 68%,#5d3a1f);
+    box-shadow:inset 0 -4px 6px rgba(62,36,16,.4);
+  }
+  .stamp-collar{
+    position:absolute;left:50%;top:57px;width:36px;height:9px;
+    transform:translateX(-50%);border-radius:4px;
+    background:linear-gradient(180deg,#e8cd9c,#c39a5f 55%,#96703d);
+    box-shadow:inset 0 1px 0 rgba(255,246,226,.8),0 2px 4px rgba(96,64,30,.3);
   }
   .stamp-base{
-    width:64px;height:16px;margin-top:-2px;border-radius:50%;
-    background:radial-gradient(ellipse at 50% 30%,#e6cf9f,#c8a15f 55%,#9a743f 92%);
-    box-shadow:0 3px 0 #7d5c2e,0 8px 14px -4px rgba(122,90,50,.4),inset 0 1px 2px rgba(255,246,226,.7);
+    position:absolute;left:50%;bottom:0;width:56px;height:23px;
+    transform:translateX(-50%);
+    border-radius:50%/62% 62% 38% 38%;
+    background:
+      radial-gradient(ellipse at 36% 22%,rgba(255,232,200,.55),rgba(255,232,200,0) 52%),
+      linear-gradient(180deg,#7c4f2c 0%,#5d3a1f 72%,#4a2d17 100%);
+    box-shadow:
+      inset 0 2px 3px rgba(255,238,214,.45),
+      inset 0 -3px 0 rgba(195,154,95,.85),
+      0 3px 6px rgba(96,64,30,.32);
   }
   .seal-hint{
     margin:32px 0 0;min-height:1.75em;
@@ -728,8 +757,8 @@
   }
   @media (prefers-reduced-motion:reduce){
     .seal-wax-btn::before{animation:none;opacity:0}
-    .seal-wax,.seal-wax::before,.seal-wax::after,.seal-char,
-    .seal-stamp,.seal-ring,.seal-ring-prog,.seal-hint{transition:none}
+    .seal-wax,.seal-char,.seal-stamp,
+    .seal-ring,.seal-ring-prog,.seal-hint{transition:none}
   }
 
   .reveal{opacity:1;transform:none}
@@ -753,10 +782,10 @@
        where the envelope starts growing from — the envelope
        in the little dog's mouth in the video's last frame,
        below and right of its resting place */
-    --env-w:min(88vw,440px);
-    --stage-w:min(92vw,430px);
-    --mouth-x:calc(var(--stage-w)*.29);
-    --mouth-y:calc(var(--env-w)*.316 + var(--stage-w)*.352 + 2px);
+    --env-w:min(88vw,440px,44vh);
+    --stage-w:min(92vw,430px,42vh);
+    --mouth-x:calc(var(--stage-w)*.18);
+    --mouth-y:calc(var(--env-w)*.316 + var(--stage-w)*.38 + 2px);
     --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
     position:fixed;inset:0;z-index:100;overflow:hidden;
     background:
@@ -792,6 +821,7 @@
     padding:28px 20px calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     text-align:center;
   }
+  .cover-inner>*{flex:none}
   .cover-kicker{
     margin:0 0 38px;font-family:var(--serif-en);font-weight:500;
     font-size:.72rem;letter-spacing:.58em;text-indent:.58em;
@@ -807,10 +837,10 @@
        when the video ends (.grown) it lifts out of his mouth
        and slowly grows into the full opening envelope */
     opacity:0;
-    transform:translate(var(--mouth-x),var(--mouth-y)) scale(.32) rotate(-4deg);
+    transform:translate(var(--mouth-x),var(--mouth-y)) scale(.36) rotate(-5deg);
     transition:transform 1.9s cubic-bezier(.22,1,.36,1),opacity .4s ease;
   }
-  .cover.grown:not(.opening) .envelope{
+  .cover.grown .envelope{
     opacity:1;transform:translate(0,0) scale(1) rotate(0deg);
   }
   /* delivered: the envelope answers the finger promptly again */
@@ -828,7 +858,7 @@
   /* while opening the envelope settles down a touch as the card rises */
   .cover.opening .envelope{
     animation:none;
-    transform:translateY(14px) scale(.985);
+    transform:translateY(26px) scale(.985);
     transition:transform 2.4s cubic-bezier(.22,1,.36,1) 1s;
   }
   .env-back{
@@ -847,7 +877,7 @@
     border:1px solid rgba(176,141,96,.42);border-radius:4px;
     box-shadow:0 8px 22px rgba(140,115,80,.14),inset 0 1px 0 #ffffff;
     text-align:center;padding:14px 14px 0;
-    transition:transform 1.9s cubic-bezier(.22,1,.36,1) 2.15s;
+    transition:transform 1.9s cubic-bezier(.22,1,.36,1) 2.15s,z-index 0s 2.9s;
   }
   .env-card::after{
     content:"";position:absolute;inset:8px;pointer-events:none;
@@ -891,7 +921,7 @@
     font-size:1.02rem;letter-spacing:.42em;text-indent:.42em;
     color:#a87f52;white-space:nowrap;
   }
-  .cover.opening .env-card{transform:translateY(-84%)}
+  .cover.opening .env-card{transform:translateY(-73%);z-index:6}
   /* full front panel: the card stays hidden behind it until it
      rises out of the top; the side-fold diagonals meet the flap
      edges at the seal, like a real envelope front */
@@ -984,20 +1014,20 @@
      and fades away with the scene. */
   .baduyao{
     position:relative;z-index:2;
-    margin-top:2px;width:var(--stage-w);height:calc(var(--stage-w)/1.45);
+    margin-top:2px;width:var(--stage-w);height:calc(var(--stage-w)/1.2);
     -webkit-mask-image:
-      linear-gradient(to right,transparent,#000 9%,#000 93%,transparent),
-      linear-gradient(to bottom,transparent,#000 20%,#000 89%,transparent);
+      linear-gradient(to right,transparent,#000 4%,#000 97%,transparent),
+      linear-gradient(to bottom,transparent,#000 6%,#000 95%,transparent);
     -webkit-mask-composite:source-in;
     mask-image:
-      linear-gradient(to right,transparent,#000 9%,#000 93%,transparent),
-      linear-gradient(to bottom,transparent,#000 20%,#000 89%,transparent);
+      linear-gradient(to right,transparent,#000 4%,#000 97%,transparent),
+      linear-gradient(to bottom,transparent,#000 6%,#000 95%,transparent);
     mask-composite:intersect;
     transition:transform 1.6s cubic-bezier(.22,1,.36,1) .85s,opacity 1.1s ease 3.3s;
   }
   .baduyao video{
     position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;
-    object-position:50% 52%;pointer-events:none;
+    object-position:50% 50%;pointer-events:none;
     filter:brightness(1.09) saturate(.94);
   }
   /* caption, script and hint surface as the envelope grows */
@@ -1008,6 +1038,12 @@
     transition:opacity .9s ease 1.15s,transform .9s ease 1.15s;
   }
   .cover.grown .baduyao-caption{opacity:1;transform:translateY(0)}
+  /* while he walks in, the caption invites a tap for his sound */
+  .cover.walking .baduyao-caption{
+    opacity:1;transform:translateY(0);
+    transition-delay:.7s;
+  }
+  .cover .baduyao-caption.swap{opacity:0;transition:opacity .35s ease}
   .cover.opening .baduyao{
     transform:translateY(-16px) scale(1.03);opacity:0;
   }
@@ -1058,16 +1094,17 @@
     .cover-frame{inset:12px}
   }
   @media (max-height:900px){
-    .cover{--env-w:min(82vw,390px);--stage-w:min(88vw,400px)}
+    .cover{--env-w:min(82vw,390px,40vh);--stage-w:min(88vw,400px,38vh)}
     .cover-kicker{margin-bottom:24px}
   }
   @media (max-height:720px){
-    .cover{--env-w:min(76vw,340px);--stage-w:min(82vw,330px)}
-    .cover-kicker{margin-bottom:16px}
+    .cover{--env-w:min(72vw,320px,36vh);--stage-w:min(78vw,310px,34vh)}
+    .cover-inner{padding-top:16px;padding-bottom:calc(58px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .cover-kicker{margin-bottom:12px}
     .env-card{padding-top:12px}
     .env-card-names{font-size:1.9rem}
     .env-card-rule{margin:8px auto 7px}
-    .cover.opening .env-card{transform:translateY(-70%)}
+    .cover.opening .env-card{transform:translateY(-68%)}
     .baduyao{margin-top:2px}
     .baduyao-caption{margin-top:8px}
     .cover-script{margin-top:8px;font-size:1.7rem}
@@ -1646,7 +1683,7 @@
   <p class="f-slogan"><span class="slogan-en">Home in your arms.</span><span class="slogan-sep" aria-hidden="true">｜</span>手裡是花束，懷裡是歸宿</p>
   <p class="f-date">2027 . 04 . 24</p>
 
-  <!-- closing letter: the guest seals the reply by holding the wax -->
+  <!-- closing letter: the guest seals the reply by holding the wax under the wooden stamp -->
   <div class="seal-letter" id="seal-letter">
     <div class="seal-rule" aria-hidden="true"></div>
     <p class="seal-script">yours, always</p>
@@ -1666,20 +1703,16 @@
           <path d="M26 11 H414 L220 153 Z" fill="none" stroke="rgba(196,164,116,.26)" stroke-width="1" vector-effect="non-scaling-stroke"/>
         </svg>
       </div>
-      <button class="seal-wax-btn" id="seal-wax-btn" type="button" aria-label="按住蠟一秒，替這封信蓋上你的印">
-        <svg class="seal-ring" viewBox="0 0 84 84" aria-hidden="true">
-          <circle class="seal-ring-track" cx="42" cy="42" r="38"/>
-          <circle class="seal-ring-prog" cx="42" cy="42" r="38"/>
+      <button class="seal-wax-btn" id="seal-wax-btn" type="button" aria-label="按住封蠟一秒，替這封信蓋上你的印">
+        <svg class="seal-ring" viewBox="0 0 96 96" aria-hidden="true">
+          <circle class="seal-ring-track" cx="48" cy="48" r="44"/>
+          <circle class="seal-ring-prog" cx="48" cy="48" r="44"/>
         </svg>
         <span class="seal-wax" aria-hidden="true"><span class="seal-char double" id="seal-char">囍</span></span>
+        <span class="seal-stamp" aria-hidden="true"><span class="stamp-knob"></span><span class="stamp-neck"></span><span class="stamp-collar"></span><span class="stamp-base"></span></span>
       </button>
-      <div class="seal-stamp" aria-hidden="true">
-        <span class="stamp-knob"></span>
-        <span class="stamp-handle"></span>
-        <span class="stamp-base"></span>
-      </div>
     </div>
-    <p class="seal-hint" id="seal-hint" aria-live="polite">按住蠟，替這封信蓋上你的印</p>
+    <p class="seal-hint" id="seal-hint" aria-live="polite">按住封蠟，替這封信蓋上你的印</p>
   </div>
 </footer>
 
@@ -2235,22 +2268,97 @@
   /* ---------- opening envelope: the little dog walks in from
      the left in a short video (baduyao.mp4), four legs moving,
      envelope in his mouth, and stops in the middle facing the
-     guest. The video plays once, muted, and rests on its last
-     frame; then the envelope lifts out of his mouth and slowly
+     guest. Browsers refuse sound before any touch, so he walks
+     in muted; a first tap while he is walking turns his walking
+     sound on and he keeps coming. He rests on his last frame,
+     then the envelope lifts out of his mouth and slowly
      grows into the opening envelope while he stays below it.
      Tap or swipe up and the whole wax heart lifts away intact,
      the flap opens slowly, the card rises, then the cover
-     fades. A tap while he is still walking fast-forwards to
-     the delivered scene; 跳過 fades straight to the invitation. ---------- */
+     fades. A further tap while he is still walking fast-forwards
+     to the delivered scene; 跳過 fades straight to the invitation.
+     Opening, skipping or fast-forwarding stops his sound at once,
+     so it never reaches the invitation under the music. ---------- */
   var cover = document.getElementById("cover");
   var skip = document.getElementById("cover-skip");
   var envelope = cover.querySelector(".envelope");
   var dogVideo = document.getElementById("baduyao-video");
+  var caption = cover.querySelector(".baduyao-caption");
+  /* his walking sound lives only on this cover. Browsers refuse
+     sound before the guest touches anything, so he walks in
+     muted and the caption invites a tap; the first tap while he
+     is still walking turns the sound on. The moment the guest
+     opens the letter, skips, or fast-forwards, stopDogSound()
+     ends it for good — muted, paused, then unloaded with the
+     cover — so it can never surface on the invitation under
+     the music. */
+  var dogSoundOn = false;
+  var dogDone = false;
+  function stopDogSound(){
+    dogDone = true;
+    dogSoundOn = false;
+    try {
+      dogVideo.muted = true;
+      dogVideo.volume = 0;
+      dogVideo.setAttribute("muted", "");
+    } catch (e) {}
+  }
+  function enableDogSound(){
+    if (dogDone || dogSoundOn) return false;
+    try {
+      dogVideo.removeAttribute("muted");
+      dogVideo.muted = false;
+      dogVideo.volume = 1;
+    } catch (e) { return false; }
+    dogSoundOn = true;
+    /* if autoplay was refused he may be standing still: this
+       tap is the gesture that lets him walk in with sound */
+    if (dogVideo.paused && !dogVideo.ended) {
+      var p = null;
+      try { p = dogVideo.play(); } catch (e) { p = null; }
+      if (p && p.catch) p.catch(function(){
+        if (dogDone) return;
+        /* sound refused after all: keep him walking muted */
+        dogSoundOn = false;
+        try { dogVideo.muted = true; dogVideo.setAttribute("muted", ""); } catch (e) {}
+        var p2 = null;
+        try { p2 = dogVideo.play(); } catch (e) { p2 = null; }
+        if (p2 && p2.catch) p2.catch(function(){});
+      });
+    }
+    return true;
+  }
+  /* once done, nothing may bring the sound back */
+  dogVideo.addEventListener("volumechange", function(){
+    if (dogDone && !dogVideo.muted) stopDogSound();
+  });
+  dogVideo.addEventListener("play", function(){
+    if (dogDone) { stopDogSound(); try { dogVideo.pause(); } catch (e) {} }
+  });
+  function swapCaption(text){
+    if (!caption || caption.textContent === text) return;
+    caption.classList.add("swap");
+    window.setTimeout(function(){
+      caption.textContent = text;
+      caption.classList.remove("swap");
+    }, 360);
+  }
+  /* muted for the walk-in, until the guest's first tap */
+  try {
+    dogVideo.muted = true;
+    dogVideo.defaultMuted = true;
+    dogVideo.volume = 1;
+  } catch (e) {}
+  if (!reduceMotion && caption) {
+    caption.textContent = "輕觸聽小狗走過來";
+    cover.classList.add("walking");
+  }
   var opened = false;
   var grown = false;
   var delivered = false;
   var deliverTimer = null;
   var fallbackTimer = null;
+  var refusedTimer = null;
   function restOnLastFrame(){
     try {
       dogVideo.pause();
@@ -2263,7 +2371,12 @@
     if (grown || opened) return;
     grown = true;
     if (fallbackTimer) window.clearTimeout(fallbackTimer);
+    if (refusedTimer) window.clearTimeout(refusedTimer);
+    /* he has arrived: the walking sound ends here */
+    stopDogSound();
+    cover.classList.remove("walking");
     cover.classList.add("grown");
+    swapCaption("小狗陪你一起打開");
     deliverTimer = window.setTimeout(function(){
       delivered = true;
       cover.classList.add("delivered");
@@ -2286,13 +2399,14 @@
       growEnvelope();
     }, 7500);
     var playPromise = null;
+    /* muted, so autoplay is allowed; sound waits for a tap */
     try { playPromise = dogVideo.play(); } catch (e) { playPromise = null; }
     if (playPromise && playPromise.catch) {
       playPromise.catch(function(){
         /* autoplay refused: rest on the last frame and deliver */
         if (dogVideo.readyState >= 1) restOnLastFrame();
         else dogVideo.addEventListener("loadedmetadata", restOnLastFrame);
-        window.setTimeout(growEnvelope, 900);
+        refusedTimer = window.setTimeout(growEnvelope, 900);
       });
     }
   }
@@ -2302,6 +2416,12 @@
     grown = true;
     if (deliverTimer) window.clearTimeout(deliverTimer);
     if (fallbackTimer) window.clearTimeout(fallbackTimer);
+    stopDogSound();
+    cover.classList.remove("walking");
+    if (caption) {
+      caption.classList.remove("swap");
+      caption.textContent = "小狗陪你一起打開";
+    }
     restOnLastFrame();
     cover.classList.add("grown");
     cover.classList.add("delivered");
@@ -2309,18 +2429,29 @@
     return true;
   }
   function removeCover(){
+    try {
+      stopDogSound();
+      dogVideo.pause();
+      dogVideo.removeAttribute("src");
+      while (dogVideo.firstChild) dogVideo.removeChild(dogVideo.firstChild);
+      dogVideo.load();
+    } catch (e) {}
     document.body.classList.remove("cover-lock");
     window.scrollTo(0, 0);
     if (cover.parentNode) cover.parentNode.removeChild(cover);
   }
   function openCover(instant){
     if (opened) return;
+    /* opening, skipping or fast-forwarding: his walking sound
+       stops this instant and never reaches the invitation */
+    stopDogSound();
+    try { dogVideo.pause(); } catch (e) {}
+    cover.classList.remove("walking");
     /* still walking in: this tap just completes the delivery */
     if (!instant && fastForwardDelivery()) return;
     opened = true;
     if (deliverTimer) window.clearTimeout(deliverTimer);
     if (fallbackTimer) window.clearTimeout(fallbackTimer);
-    try { dogVideo.pause(); } catch (e) {}
     envelope.style.transform = "";
     if (instant || reduceMotion) {
       if (!reduceMotion) cover.classList.add("leaving-quick");
@@ -2347,6 +2478,17 @@
     }, 4550);
     window.setTimeout(removeCover, 6000);
   }
+  function coverTap(){
+    /* first tap while he is still walking in: his sound comes
+       on and he keeps coming; the next tap fast-forwards or
+       opens the letter, exactly as before */
+    if (!opened && !grown && !dogSoundOn && enableDogSound()) {
+      if (refusedTimer) { window.clearTimeout(refusedTimer); refusedTimer = null; }
+      swapCaption("小狗陪你一起打開");
+      return;
+    }
+    openCover(false);
+  }
   skip.addEventListener("click", function(ev){
     ev.stopPropagation();
     openCover(true);
@@ -2354,7 +2496,7 @@
   cover.addEventListener("keydown", function(ev){
     if (ev.key === "Enter" || ev.key === " " || ev.key === "ArrowUp") {
       ev.preventDefault();
-      openCover(false);
+      coverTap();
     }
   });
 
@@ -2395,7 +2537,7 @@
   cover.addEventListener("click", function(ev){
     if (ev.target === skip) return;
     if (suppressClick) { suppressClick = false; return; }
-    openCover(false);
+    coverTap();
   });
 
   /* ---------- confetti burst when the hero photo is tapped ---------- */
@@ -2705,13 +2847,14 @@
     }
   }
 
-  /* ---------- closing letter: hold the wax to press your seal ----------
-     Holding the wax for about a second brings the stamp down and
-     presses the guest's first character (from ?to=, or 囍 when the
-     link carries no name) into the wax, with a small confetti
-     burst. Letting go early lifts the stamp away unsealed.
-     Keyboard guests hold Space or Enter the same way; with
-     reduced motion a single press seals at once. */
+  /* ---------- closing letter: hold the wax to press the stamp ----------
+     Holding the wax for about a second presses the wooden stamp
+     down and the seal is carved with the guest's first character
+     (from ?to=, or 囍 when the link carries no name), with a
+     small confetti burst. Letting go early lifts the stamp away
+     unsealed. Keyboard guests hold
+     Space or Enter the same way; with reduced motion a single
+     press seals at once. */
   var sealSection = document.getElementById("seal-letter");
   if (sealSection) {
     var sealBtn = document.getElementById("seal-wax-btn");
@@ -2737,9 +2880,7 @@
       sealBtn.setAttribute("aria-label", "已蓋上你的印");
       sealHint.classList.add("swap");
       window.setTimeout(function(){
-        sealHint.textContent = sealName
-          ? sealName + "，這封信有你的印了"
-          : "這封信有你的印了";
+        sealHint.textContent = "這封信有你的印了";
         sealHint.classList.remove("swap");
       }, reduceMotion ? 0 : 360);
       if (!reduceMotion) {
