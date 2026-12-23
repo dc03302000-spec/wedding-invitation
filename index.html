@@ -2437,8 +2437,12 @@
   /* ---------- background music: small button, bottom right ----------
      Fades in once the envelope is opened (or skipped). Nothing is
      downloaded until the guest taps it; tapping again pauses.
-     Turning a video's sound on pauses the music, and starting the
-     music mutes the videos, so the two never play over each other. */
+     The music and a video's sound never play over each other:
+     turning a video's sound on pauses the music and remembers it
+     was playing, so when the video is muted again, scrolls out of
+     view, or ends, the music resumes by itself. If the music was
+     off to begin with it stays off, and tapping the music button
+     is a manual override that cancels any pending auto-resume. */
   var musicBtn = document.getElementById("music-btn");
   var bgMusic = document.getElementById("bg-music");
   var musicShown = false;
@@ -2466,7 +2470,31 @@
     musicBtn.setAttribute("aria-label", playing ? "暫停背景音樂" : "播放背景音樂");
   }
   if (musicBtn && bgMusic) {
+    var musicResumePending = false;
+    var musicVideos = document.querySelectorAll(".video-frame video");
+    /* one hand-off rule for every way a video can gain or lose its
+       sound (tap, scrolling in or out, ending, or playback being
+       refused and falling back to muted): while any video is
+       audible the music waits, and once none is, music that was
+       playing before the video took over resumes on its own */
+    function syncMusicWithVideos(){
+      var audible = false;
+      musicVideos.forEach(function(v){
+        if (!v.muted && !v.paused && !v.ended) audible = true;
+      });
+      if (audible) {
+        if (!bgMusic.paused) {
+          musicResumePending = true;
+          bgMusic.pause();
+        }
+      } else if (musicResumePending) {
+        musicResumePending = false;
+        var p = bgMusic.play();
+        if (p && p.catch) p.catch(function(){ syncMusicBtn(); });
+      }
+    }
     musicBtn.addEventListener("click", function(){
+      musicResumePending = false;
       if (bgMusic.paused) {
         document.querySelectorAll(".video-frame video").forEach(function(v){
           if (!v.muted) {
@@ -2490,13 +2518,34 @@
     });
     bgMusic.addEventListener("playing", syncMusicBtn);
     bgMusic.addEventListener("pause", syncMusicBtn);
-    /* a video gaining sound takes over from the music */
-    document.querySelectorAll(".video-frame").forEach(function(frame){
-      frame.addEventListener("click", function(){
-        var v = frame.querySelector("video");
-        if (v && !v.muted && !bgMusic.paused) bgMusic.pause();
+    /* re-check the hand-off whenever a video starts, stops, ends,
+       or is muted or unmuted */
+    musicVideos.forEach(function(v){
+      ["play", "pause", "ended", "volumechange"].forEach(function(type){
+        v.addEventListener(type, syncMusicWithVideos);
       });
     });
+    /* tapping a video toggles its sound in the script block above,
+       which runs first; syncing here too keeps the hand-off inside
+       the tap itself, so the music can resume right away on iOS */
+    document.querySelectorAll(".video-frame").forEach(function(frame){
+      frame.addEventListener("click", syncMusicWithVideos);
+    });
+    /* a video with sound that scrolls out of view hands back to
+       the music; the video block already pauses it there, and
+       pausing here too covers reduced-motion, where the videos
+       do not autoplay but can still be given sound by a tap */
+    if ("IntersectionObserver" in window) {
+      var musicVio = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if (!e.isIntersecting) {
+            if (!e.target.muted && !e.target.paused) e.target.pause();
+            syncMusicWithVideos();
+          }
+        });
+      }, { threshold: 0.25 });
+      musicVideos.forEach(function(v){ musicVio.observe(v); });
+    }
   }
 
   /* ---------- closing letter: hold the wax to press your seal ----------
