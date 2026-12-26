@@ -3224,5 +3224,17 @@
   }
 })();
 </script>
+<script>
+(function(){
+  var TRACKER_URL="https://script.google.com/macros/s/AKfycbyrsCmXnVGN4etctlkwacmikEPG2oUnI8zz8w6ulpFX4Dy-UQCwXqa5c40QYNJ7V9wF5w/exec";
+  try{
+    var q=new URLSearchParams(location.search);
+    var name=q.get("to")||"";
+    var url=TRACKER_URL+"?to="+encodeURIComponent(name)+"&ref="+encodeURIComponent(document.referrer||"")+"&ua="+encodeURIComponent(navigator.userAgent||"");
+    if(navigator.sendBeacon){ navigator.sendBeacon(url); }
+    else { fetch(url,{mode:"no-cors",keepalive:true}).catch(function(){}); }
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
