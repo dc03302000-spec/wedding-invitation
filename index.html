@@ -3231,8 +3231,7 @@
     var q=new URLSearchParams(location.search);
     var name=q.get("to")||"";
     var url=TRACKER_URL+"?to="+encodeURIComponent(name)+"&ref="+encodeURIComponent(document.referrer||"")+"&ua="+encodeURIComponent(navigator.userAgent||"");
-    if(navigator.sendBeacon){ navigator.sendBeacon(url); }
-    else { fetch(url,{mode:"no-cors",keepalive:true}).catch(function(){}); }
+    var img=new Image(); img.src=url;
   }catch(e){}
 })();
 </script>
