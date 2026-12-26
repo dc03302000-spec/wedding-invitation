@@ -3227,12 +3227,45 @@
 <script>
 (function(){
   var TRACKER_URL="https://script.google.com/macros/s/AKfycbyrsCmXnVGN4etctlkwacmikEPG2oUnI8zz8w6ulpFX4Dy-UQCwXqa5c40QYNJ7V9wF5w/exec";
-  try{
-    var q=new URLSearchParams(location.search);
-    var name=q.get("to")||"";
-    var url=TRACKER_URL+"?to="+encodeURIComponent(name)+"&ref="+encodeURIComponent(document.referrer||"")+"&ua="+encodeURIComponent(navigator.userAgent||"");
+  var q=new URLSearchParams(location.search);
+  var name=q.get("to")||"";
+  var session=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+  var start=Date.now();
+  function send(params){
+    var url=TRACKER_URL+"?to="+encodeURIComponent(name)+"&session="+session+"&"+params;
     var img=new Image(); img.src=url;
-  }catch(e){}
+  }
+  send("type=click&ref="+encodeURIComponent(document.referrer||"")+"&ua="+encodeURIComponent(navigator.userAgent||""));
+  var sections=[["cover","封面"],["top","首頁"],["about","About Us"],["details","婚禮資訊"],["rsvp","RSVP"]];
+  var current=null, entered=Date.now(), totals={};
+  function flush(){
+    if(!current) return;
+    var sec=Math.round((Date.now()-entered)/1000);
+    if(sec>0){ totals[current]=(totals[current]||0)+sec; }
+    entered=Date.now();
+  }
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting && en.intersectionRatio>0.35){
+        var label=en.target.getAttribute("data-track");
+        if(label && label!==current){ flush(); current=label; entered=Date.now(); }
+      }
+    });
+  },{threshold:[0.35,0.6]});
+  sections.forEach(function(pair){
+    var el=document.getElementById(pair[0]);
+    if(el){ el.setAttribute("data-track",pair[1]); obs.observe(el); }
+  });
+  var sent=false;
+  function finish(){
+    if(sent) return; sent=true; flush();
+    var total=Math.round((Date.now()-start)/1000);
+    var detail=sections.map(function(pair){return pair[1]+":"+(totals[pair[1]]||0)+"秒";}).join("、");
+    send("type=dwell&total="+total+"&detail="+encodeURIComponent(detail));
+  }
+  document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="hidden") finish(); });
+  window.addEventListener("pagehide",finish);
+  setInterval(function(){ flush(); },15000);
 })();
 </script>
 </body>
